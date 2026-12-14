@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 using OpenCvSharp;
 
@@ -13,7 +13,6 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
     private const int PreferredHeight = 720;
     private const double PreferredFps = 30;
 
-    private VideoCapture? _capture;
     private CancellationTokenSource? _cts;
     private Task? _loop;
     private byte[] _buffer = [];
@@ -35,7 +34,6 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
         capture.Set(VideoCaptureProperties.FrameHeight, PreferredHeight);
         capture.Set(VideoCaptureProperties.Fps, PreferredFps);
 
-        _capture = capture;
         _cts = new CancellationTokenSource();
         _loop = Task.Run(() => CaptureLoop(capture, _cts.Token));
         return Task.CompletedTask;
@@ -43,6 +41,7 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
 
     private void CaptureLoop(VideoCapture capture, CancellationToken ct)
     {
+        using var ownedCapture = capture;
         using var frame = new Mat();
         using var converted = new Mat();
         int failures = 0;
@@ -105,10 +104,8 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
     {
         var cts = _cts;
         var loop = _loop;
-        var capture = _capture;
         _cts = null;
         _loop = null;
-        _capture = null;
 
         cts?.Cancel();
         if (loop is not null)
@@ -119,21 +116,8 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
             }
             catch (TimeoutException)
             {
-            }
-            catch (OperationCanceledException)
-            {
-            }
-        }
-
-        capture?.Dispose();
-        if (loop is not null && !loop.IsCompleted)
-        {
-            try
-            {
-                await loop.WaitAsync(TimeSpan.FromSeconds(1)).ConfigureAwait(false);
-            }
-            catch (Exception ex) when (ex is TimeoutException or OperationCanceledException)
-            {
+                // Pętla zwolni kamerę sama, gdy Read() wróci; zwolnienie jej tutaj groziłoby awarią natywną.
+                return;
             }
         }
 
