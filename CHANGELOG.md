@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+
+- **Automatic updates** - the desktop app checks GitHub for a new version, downloads it in the background and installs it when you close Vision (or right away with "Install now"). The installer is verified (size and SHA-256) before running.
+- **Update settings** - choose between automatic install, notify only, or no checks; "Check now" button; skip a version or hide the update bar.
+- Android app unchanged and stays at 2.0.0.
+
 ## 2.1.0
 
 - **Support link** - "Buy me a coffee" button (buycoffee.to) in the desktop Settings, plus a Support section in the README.
