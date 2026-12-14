@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Vision.Mobile.Localization;
 
-/// <summary>Element listy z nazwą, która odświeża się po zmianie języka.</summary>
 public class LocalizedText : ObservableObject
 {
     private readonly Func<string> _name;

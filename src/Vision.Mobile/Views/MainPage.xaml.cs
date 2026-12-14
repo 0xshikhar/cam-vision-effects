@@ -38,7 +38,6 @@ public partial class MainPage : ContentPage, ICameraHost
         return true;
     }
 
-    // Usuwa podgląd i zwalnia aparat; na ekranie wraca informacja sprzed połączenia.
     public void StopCamera()
     {
         if (_camera is null) return;
@@ -100,14 +99,12 @@ public partial class MainPage : ContentPage, ICameraHost
 
     private double CloseThreshold => Math.Min(140, SettingsSheet.Height * 0.25);
 
-    // Stuknięcie poza arkuszem (w przyciemnione tło) zamyka ustawienia.
     private void OnSettingsOverlayTapped(object? sender, TappedEventArgs e)
     {
         if (e.GetPosition(SettingsOverlay) is { } point && !SettingsSheet.Frame.Contains(point))
             _viewModel.CloseSettingsCommand.Execute(null);
     }
 
-    // Przeciągnięcie w dół zamyka ustawienia; krótkie przeciągnięcie wraca arkusz na miejsce.
     private void OnSettingsPan(object? sender, PanUpdatedEventArgs e)
     {
         switch (e.StatusType)
@@ -147,7 +144,6 @@ public partial class MainPage : ContentPage, ICameraHost
         }
     }
 
-    // W poziomie ustawienia wysuwają się z boku zamiast zasłaniać cały podgląd.
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);

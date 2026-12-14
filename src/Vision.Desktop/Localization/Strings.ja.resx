@@ -113,4 +113,24 @@
   <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Window.Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision の新しいバージョンがあります: {0}</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>バージョン {0} をダウンロードしています… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>バージョン {0} の準備ができました。Vision を閉じるとインストールされます。</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>更新</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>今すぐインストール</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>新機能</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>このバージョンをスキップ</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>非表示</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>更新を確認しています…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>最新バージョンです ({0})。</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>更新を確認できませんでした: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>更新をダウンロードできませんでした: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>ダウンロードしたファイルが破損しているか一致しません。更新を中止しました。</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>更新はキャンセルされました。</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>自動的にダウンロードしてインストール</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>通知のみ</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>更新を確認しない</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>今すぐ確認</value></data>
 </root>

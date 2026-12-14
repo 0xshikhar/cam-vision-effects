@@ -25,6 +25,12 @@ public sealed class AppSettings
 
     public string? Language { get; set; }
 
+    public int UpdateMode { get; set; }
+
+    public DateTime? LastUpdateCheck { get; set; }
+
+    public string? SkippedVersion { get; set; }
+
     public static AppSettings Load()
     {
         try

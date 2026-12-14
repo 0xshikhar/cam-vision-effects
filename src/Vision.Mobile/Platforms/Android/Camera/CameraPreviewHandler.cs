@@ -86,7 +86,6 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
     protected override void DisconnectHandler(PreviewView platformView)
     {
-        // Zwalnia aparat: po rozłączeniu telefon przestaje go używać.
         _disconnected = true;
         VirtualView.RebindRequested -= Bind;
         _provider?.UnbindAll();

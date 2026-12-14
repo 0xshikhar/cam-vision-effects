@@ -113,4 +113,24 @@
   <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>向下还原</value></data>
   <data name="Window.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision 有新版本可用：{0}。</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>正在下载版本 {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>版本 {0} 已就绪，将在关闭 Vision 时安装。</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>更新</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>立即安装</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>新功能</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>跳过此版本</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>隐藏</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>你使用的是最新版本（{0}）。</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>无法检查更新：{0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>无法下载更新：{0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>下载的文件已损坏或不匹配，已停止更新。</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>更新已取消。</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>自动下载并安装</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>仅通知我</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>不检查更新</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>立即检查</value></data>
 </root>

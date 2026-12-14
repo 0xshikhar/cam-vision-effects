@@ -90,7 +90,6 @@
     <Grid>
         <Grid x:Name="Root" RowDefinitions="Auto,*">
 
-            <!-- Nagłówek: logo, stan połączenia, ustawienia -->
             <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10" Padding="16,10,12,4">
                 <Border WidthRequest="32" HeightRequest="32" StrokeThickness="0"
                         BackgroundColor="{StaticResource Accent}" StrokeShape="RoundRectangle 9"
@@ -116,7 +115,6 @@
                         SemanticProperties.Description="{loc:T Key=Label_Settings}" />
             </Grid>
 
-            <!-- Podgląd kamery z przyciskiem połączenia na wierzchu -->
             <Border x:Name="PreviewCard" Grid.Row="1" Margin="12,6,12,12"
                     StrokeThickness="0" BackgroundColor="Black" StrokeShape="RoundRectangle 24">
                 <Grid>
@@ -161,8 +159,6 @@
             </Border>
         </Grid>
 
-        <!-- Ustawienia: język, pomoc, informacje -->
-        <!-- Gesty są na całej nakładce: przeciągnięcie za nagłówek (lub tło) zsuwa arkusz, stuknięcie w tło go zamyka. -->
         <Grid x:Name="SettingsOverlay" IsVisible="False">
             <Grid.GestureRecognizers>
                 <PanGestureRecognizer PanUpdated="OnSettingsPan" />
@@ -175,7 +171,6 @@
                     BackgroundColor="{StaticResource Surface}" StrokeThickness="0"
                     StrokeShape="RoundRectangle 28,28,0,0">
                 <Grid RowDefinitions="Auto,*">
-                    <!-- Uchwyt do zsuwania: poza ScrollView, żeby przewijanie nie przechwytywało gestu -->
                     <VerticalStackLayout Spacing="12" Padding="20,10,20,8" BackgroundColor="Transparent">
                         <BoxView WidthRequest="44" HeightRequest="5" CornerRadius="2.5"
                                  Color="#5A5A6A" HorizontalOptions="Center" />

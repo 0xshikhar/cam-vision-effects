@@ -12,7 +12,6 @@ namespace Vision.Desktop.ViewModels;
 
 public sealed class TeleportStyleItem(ITeleportStyle style) : LocalizedText(() => style.Name)
 {
-    // Skąd pochodzi pomysł na efekt – nazwy serii się nie tłumaczy.
     private static readonly Dictionary<string, string> Inspirations = new()
     {
         ["blink"] = "Dragon Ball Z",

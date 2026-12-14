@@ -2,7 +2,6 @@
 
 namespace Vision.Desktop.Localization;
 
-/// <summary>Element listy z nazwą, która odświeża się po zmianie języka (razem z innymi tekstami elementu).</summary>
 public class LocalizedText : ObservableObject
 {
     private readonly Func<string> _name;

@@ -113,4 +113,24 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maximize</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Restore down</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>A new version of Vision is available: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Downloading version {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Version {0} is ready. It will be installed when you close Vision.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Update</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Install now</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>What's new</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Hide</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>You have the latest version ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Couldn't check for updates: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Couldn't download the update: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>The downloaded file is damaged or doesn't match – the update was stopped.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>The update was cancelled.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Download and install automatically</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Notify me only</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Don't check for updates</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Check now</value></data>
 </root>
