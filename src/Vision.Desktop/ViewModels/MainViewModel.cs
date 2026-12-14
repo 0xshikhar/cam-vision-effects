@@ -51,6 +51,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public TeleportStylesViewModel TeleportStyles { get; }
 
+    public UpdatesViewModel Updates { get; }
+
     public MainViewModel()
     {
         Preview = _previewBitmap;
@@ -66,6 +68,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
 
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings);
+        Updates = new UpdatesViewModel(_settings);
         Backgrounds.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
@@ -123,7 +126,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial bool IsVirtualCameraActive { get; set; }
 
-    /// <summary>Czy kamerę wirtualną używa teraz jakaś aplikacja (Teams, Zoom, Discord...).</summary>
     [ObservableProperty]
     public partial bool IsVirtualCameraInUse { get; set; }
 
@@ -277,6 +279,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds.Load();
         TeleportStyles.Load();
         _ = Sources.LoadAsync();
+        Updates.Start();
     }
 
     [RelayCommand]
@@ -434,7 +437,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnFrameComposed(byte[] frame)
     {
-        // Klatka, która dokończyła się już po rozłączeniu, nie może przywrócić starego obrazu.
         if (!_outputEnabled) return;
 
         _virtualCamera?.Send(frame);
@@ -454,14 +456,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         });
     }
 
-    /// <summary>Czy wybrane źródło (telefon lub kamera komputera) jest teraz połączone – kropka na pasku stanu.</summary>
     public bool IsSourceConnected => _source.IsPhone ? _phoneConnected : _cameraRunning;
 
     private void NotifySourceState() =>
         _dispatcher.BeginInvoke(() => OnPropertyChanged(nameof(IsSourceConnected)));
 
-    // Po rozłączeniu źródła: czarny podgląd (jak przed połączeniem) i czarny obraz w kamerze wirtualnej
-    // zamiast ostatniej zamrożonej klatki.
     private void ClearOutput()
     {
         _outputEnabled = false;
@@ -482,7 +481,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
         catch (EntryPointNotFoundException)
         {
-            // Starsza wersja softcam.dll bez scIsConnected – zostaje sam stan „gotowa”.
             return;
         }
 
@@ -513,5 +511,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _virtualCamera?.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
+        Updates.InstallOnExit();
+        Updates.Dispose();
     }
 }

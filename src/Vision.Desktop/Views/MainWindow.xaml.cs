@@ -32,7 +32,6 @@ public partial class MainWindow : Window
         };
     }
 
-    // Język okna wpływa na dobór czcionek (np. chińskie vs japońskie znaki) i formatowanie liczb.
     private void ApplyLanguage()
     {
         Language = XmlLanguage.GetLanguage(Loc.Culture.IetfLanguageTag);

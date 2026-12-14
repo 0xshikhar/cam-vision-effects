@@ -13,10 +13,6 @@ public enum HapticKind
     Heavy,
 }
 
-/// <summary>
-/// Wibracje przy akcjach. Na Androidzie używa bezpośrednio wibratora z gotowymi efektami systemowymi –
-/// standardowe HapticFeedback z MAUI na wielu telefonach jest niewyczuwalne.
-/// </summary>
 public static class Haptics
 {
     public static void Play(HapticKind kind = HapticKind.Click)
@@ -31,7 +27,6 @@ public static class Haptics
         }
         catch (Exception)
         {
-            // Brak wibracji nie może przerwać działania aplikacji.
         }
     }
 

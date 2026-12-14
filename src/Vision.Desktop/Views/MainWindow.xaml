@@ -26,6 +26,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
@@ -352,6 +353,16 @@
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
                                           ItemsSource="{Binding Languages}" DisplayMemberPath="Name"
                                           SelectedIndex="{Binding LanguageIndex}" />
+
+                                <TextBlock Text="{loc:T Settings.Updates}" Style="{StaticResource SectionTitle}" />
+                                <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
+                                          ItemsSource="{Binding Updates.Modes}" DisplayMemberPath="Name"
+                                          SelectedIndex="{Binding Updates.ModeIndex}" />
+                                <Button Content="{loc:T Settings.CheckNow}" Style="{StaticResource SecondaryButton}"
+                                        Margin="4,0,4,6" HorizontalAlignment="Left"
+                                        Command="{Binding Updates.CheckNowCommand}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{StaticResource MutedTextBrush}"
+                                           Text="{Binding Updates.StatusText}" />
                             </StackPanel>
                         </ScrollViewer>
                     </DockPanel>
@@ -359,7 +370,34 @@
             </Border>
         </Grid>
 
-        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
+        <Border Grid.Row="2" Background="#1E1838" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,1,0,0"
+                Padding="12,6" Visibility="{Binding Updates.IsBannerVisible, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="&#xE711;" Style="{StaticResource IconButton}" Margin="4,0,0,0"
+                        ToolTip="{loc:T Update.Dismiss}" Command="{Binding Updates.DismissCommand}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{loc:T Update.WhatsNew}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                            Command="{Binding Updates.OpenReleasePageCommand}" />
+                    <Button Content="{loc:T Update.Skip}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                            Command="{Binding Updates.SkipCommand}"
+                            Visibility="{Binding Updates.IsPrimaryVisible, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="{Binding Updates.PrimaryText}" Style="{StaticResource AccentButton}" Margin="8,0,0,0"
+                            Command="{Binding Updates.InstallCommand}"
+                            Visibility="{Binding Updates.IsPrimaryVisible, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Left" Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="14"
+                           Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <ProgressBar DockPanel.Dock="Right" Width="140" Height="4" Margin="12,0,0,0" Minimum="0" Maximum="1"
+                             Value="{Binding Updates.DownloadProgress, Mode=OneWay}" VerticalAlignment="Center"
+                             Foreground="{StaticResource AccentBrush}" Background="#3A3360" BorderThickness="0"
+                             Visibility="{Binding Updates.IsDownloading, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Updates.BannerText}" Foreground="White" FontSize="12"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                           ToolTip="{Binding Updates.BannerText}" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
                 BorderThickness="0,1,0,0" Padding="12,5">
             <Grid>
                 <Grid.ColumnDefinitions>
