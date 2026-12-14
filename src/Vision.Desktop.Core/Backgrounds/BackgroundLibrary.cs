@@ -16,7 +16,7 @@ public static class BackgroundLibrary
     public static IReadOnlyList<string> FilePatterns => SupportedExtensions.Select(e => "*" + e).ToList();
 
     public static string DialogFilter =>
-        Loc.T("Backgrounds.Filter") + "|" + string.Join(";", SupportedExtensions.Select(e => "*" + e));
+        Loc.T("Backgrounds.Filter") + "|" + string.Join(";", FilePatterns);
 
     public static List<BackgroundItem> Load()
     {

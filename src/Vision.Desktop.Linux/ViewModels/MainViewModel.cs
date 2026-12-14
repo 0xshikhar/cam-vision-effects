@@ -183,7 +183,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             {
                 StartupService.SetEnabled(value);
             }
-            catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
+            catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
             {
                 Status = Loc.T("Startup.Failed", ex.Message);
             }
@@ -317,10 +317,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (VirtualCameraException ex) when (ex.Error == VirtualCameraError.MissingDevice)
         {
             _virtualCameraText = () => Loc.T("VirtualCam.LinuxMissing");
-        }
-        catch (VirtualCameraException ex)
-        {
-            _virtualCameraText = () => Loc.T("VirtualCam.Error", ex.Message);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
@@ -489,7 +485,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                     Marshal.Copy(_previewBgra, y * sourceStride, framebuffer.Address + y * framebuffer.RowBytes, sourceStride);
             }
         }
-        OnPropertyChanged(nameof(Preview));
         PreviewUpdated?.Invoke();
     }
 

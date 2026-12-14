@@ -3,8 +3,9 @@ using Avalonia.Media;
 
 using Vision.Desktop;
 using Vision.Desktop.Diagnostics;
+using Vision.Desktop.Video;
 
-if (args.Length > 0 && args[0] is "--headless-verify" or "--verify-pipeline")
+if (args.Length > 0 && args[0] is "--headless-verify")
     return await RunHeadlessAsync(args);
 
 BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
@@ -20,7 +21,7 @@ static async Task<int> RunHeadlessAsync(string[] args)
 
     string input = args[1];
     string output = args[2];
-    string background = AppPaths.BuiltInBackgrounds + "/black.png";
+    string background = Path.Combine(AppPaths.BuiltInBackgrounds, "black.png");
     string teleport = "blink";
     bool useGpu = false;
 
@@ -49,12 +50,9 @@ static async Task<int> RunHeadlessAsync(string[] args)
         var result = await HeadlessPipelineVerifier.RunAsync(
             jpeg, AppPaths.MattingModel, background, teleport, useGpu);
 
-        if (result.Frame.Length != Vision.Desktop.Video.OutputFormat.BufferSize)
-            throw new InvalidDataException("Unexpected output frame size.");
-
         HeadlessPipelineVerifier.SavePng(result.Frame, output);
         Console.WriteLine(
-            $"Headless verification OK: {Vision.Desktop.Video.OutputFormat.Width}x{Vision.Desktop.Video.OutputFormat.Height}, " +
+            $"Headless verification OK: {OutputFormat.Width}x{OutputFormat.Height}, " +
             $"{result.Frame.Length} bytes, style={result.TeleportStyleId}, provider={result.Provider}, " +
             $"frames={result.FramesSent}, saved={output}");
         return 0;

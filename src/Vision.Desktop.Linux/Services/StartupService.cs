@@ -1,6 +1,5 @@
 namespace Vision.Desktop.Services;
 
-/// <summary>Linux: wpis XDG w ~/.config/autostart/vision.desktop.</summary>
 public static class StartupService
 {
     private static string Executable => Environment.ProcessPath ?? "vision";

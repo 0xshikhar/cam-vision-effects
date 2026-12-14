@@ -22,10 +22,6 @@ public sealed record HeadlessVerificationResult(
     string TeleportStyleId,
     int FramesSent);
 
-/// <summary>
-/// Bezgłowa ścieżka weryfikacji: JPEG trafia przez TCP + FrameReceiver do FramePipeline,
-/// jest dekodowany, składany do 1280x720, nakładane jest tło i efekt teleportacji.
-/// </summary>
 public static class HeadlessPipelineVerifier
 {
     public static async Task<HeadlessVerificationResult> RunAsync(
@@ -71,7 +67,6 @@ public static class HeadlessPipelineVerifier
         var captureLock = new Lock();
         var toggleClock = new Stopwatch();
 
-        string? provider = null;
         int framesSent = 0;
 
         try
@@ -115,7 +110,7 @@ public static class HeadlessPipelineVerifier
                 throw new TimeoutException($"Teleport style '{style.Id}' did not reach the hidden state.");
 
             var hiddenFrame = await hiddenTcs.Task.WaitAsync(ct);
-            provider = compositor.Provider;
+            string provider = compositor.Provider;
 
             byte[] frame = effectFrame ?? hiddenFrame;
             if (frame.Length != OutputFormat.BufferSize)

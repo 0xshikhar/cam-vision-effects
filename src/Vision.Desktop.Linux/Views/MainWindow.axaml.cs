@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -26,8 +26,7 @@ public partial class MainWindow : Window
         if (_viewModel.StartMinimized)
             WindowState = WindowState.Minimized;
 
-        ApplyLanguage();
-        Loc.LanguageChanged += ApplyLanguage;
+        Loc.LanguageChanged += UpdateMaximizedState;
 
         PropertyChanged += (_, e) =>
         {
@@ -37,14 +36,12 @@ public partial class MainWindow : Window
         Opened += (_, _) => _viewModel.Start();
         Closed += (_, _) =>
         {
-            Loc.LanguageChanged -= ApplyLanguage;
+            Loc.LanguageChanged -= UpdateMaximizedState;
             _viewModel.Dispose();
         };
         KeyDown += OnKeyDown;
         UpdateMaximizedState();
     }
-
-    private void ApplyLanguage() => UpdateMaximizedState();
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {

@@ -3,7 +3,6 @@ using System.Text;
 
 namespace Vision.Desktop.Services;
 
-/// <summary>Autostart w XDG: ~/.config/autostart/vision.desktop.</summary>
 public static class LinuxAutostart
 {
     public const string EntryFileName = "vision.desktop";
