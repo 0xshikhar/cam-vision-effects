@@ -1,5 +1,6 @@
-using System.Globalization;
 using System.IO;
+
+using Vision.Desktop.Sources;
 
 namespace Vision.Desktop.VirtualCam;
 
@@ -9,6 +10,7 @@ public enum VirtualCameraError
     UnsupportedDevice,
     OpenFailed,
     SetupFailed,
+    WriteFailed,
 }
 
 public sealed class VirtualCameraException : Exception
@@ -27,8 +29,8 @@ public static class V4L2DeviceLocator
 {
     public const string CardLabel = "Vision";
     public const string DeviceOverrideVariable = "VISION_V4L2_DEVICE";
-    public const string DefaultSysfsRoot = "/sys/class/video4linux";
-    public const string DefaultDevRoot = "/dev";
+    public const string DefaultSysfsRoot = Video4LinuxSysfs.DefaultRoot;
+    public const string DefaultDevRoot = Video4LinuxSysfs.DefaultDevRoot;
 
     public static string FindVirtualCameraDevice() =>
         FindVirtualCameraDevice(
@@ -51,26 +53,8 @@ public static class V4L2DeviceLocator
             throw MissingDevice($"No {CardLabel} v4l2loopback device found ({sysfsRoot} is missing).");
 
         var candidates = new List<(int Order, string DevicePath)>();
-        foreach (var directory in Directory.EnumerateDirectories(sysfsRoot, "video*"))
+        foreach (var (order, nodeName, _, name) in Video4LinuxSysfs.EnumerateNodes(sysfsRoot))
         {
-            var nodeName = Path.GetFileName(directory);
-            if (!nodeName.StartsWith("video", StringComparison.Ordinal) ||
-                !int.TryParse(nodeName[5..], NumberStyles.None, CultureInfo.InvariantCulture, out int order))
-                continue;
-
-            var namePath = Path.Combine(directory, "name");
-            if (!File.Exists(namePath)) continue;
-
-            string name;
-            try
-            {
-                name = File.ReadAllText(namePath).Trim();
-            }
-            catch (IOException)
-            {
-                continue;
-            }
-
             if (!IsVirtualCardLabel(name)) continue;
 
             var devicePath = Path.Combine(devRoot, nodeName);

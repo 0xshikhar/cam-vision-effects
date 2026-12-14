@@ -5,19 +5,14 @@ using Vision.Desktop.Video;
 
 namespace Vision.Desktop.VirtualCam;
 
-/// <summary>
-/// Zapisuje klatki BGR24 do urządzenia v4l2loopback (/dev/videoN) jako YUYV.
-/// YUYV jest natywnie obsługiwane przez v4l2loopback, ma pełne 4:2:2 (lepsze niż NV12 4:2:0)
-/// i jednopłaszczyznowy, prosty układ bajtów. Używa write(2), które w v4l2loopback samo wykonuje
-/// REQBUFS + STREAMON i nadpisuje najnowszą klatkę.
-/// </summary>
+/// <summary>Zapisuje klatki BGR24 do urządzenia v4l2loopback (/dev/videoN) jako YUYV.</summary>
 public sealed partial class V4L2VirtualCamera : IDisposable
 {
     private const uint CapVideoOutput = 0x00000002;
     private const uint CapReadWrite = 0x00020000;
     private const uint BufferTypeVideoOutput = 2;
     private const uint FieldNone = 1;
-    private const uint PixelFormatYuyv = 0x56595559; // 'Y','U','Y','V'
+    private const uint PixelFormatYuyv = 0x56595559;
     private const nuint IoctlQueryCap = 0x80685600;
     private const nuint IoctlSFmt = 0xC0D05605;
     private const int ORdWr = 0x0002;
@@ -34,13 +29,10 @@ public sealed partial class V4L2VirtualCamera : IDisposable
     public V4L2VirtualCamera(
         int width = OutputFormat.Width,
         int height = OutputFormat.Height,
-        float framerate = OutputFormat.FrameRate,
         string? devicePath = null)
     {
         if (width <= 0 || height <= 0 || (width & 1) != 0)
             throw new ArgumentException("Virtual camera dimensions must be positive and width must be even.");
-        if (framerate <= 0)
-            throw new ArgumentOutOfRangeException(nameof(framerate));
 
         _width = width;
         _height = height;
@@ -61,6 +53,9 @@ public sealed partial class V4L2VirtualCamera : IDisposable
             WriteAll(_yuyv);
         }
     }
+
+    internal static bool SupportsOutput(uint caps) =>
+        (caps & CapVideoOutput) != 0 && (caps & CapReadWrite) != 0;
 
     private static unsafe int OpenDevice(string devicePath, int width, int height)
     {
@@ -98,7 +93,7 @@ public sealed partial class V4L2VirtualCamera : IDisposable
             }
 
             uint caps = capability.DeviceCaps != 0 ? capability.DeviceCaps : capability.Capabilities;
-            if ((caps & (CapVideoOutput | CapReadWrite)) == 0)
+            if (!SupportsOutput(caps))
             {
                 throw new VirtualCameraException(
                     VirtualCameraError.UnsupportedDevice,
@@ -114,7 +109,6 @@ public sealed partial class V4L2VirtualCamera : IDisposable
                 Field = FieldNone,
                 BytesPerLine = (uint)(width * 2),
                 SizeImage = (uint)(width * height * 2),
-                Colorspace = 0,
             };
 
             if (LibC.ioctlFormat(fd, IoctlSFmt, ref format) < 0)
@@ -156,13 +150,13 @@ public sealed partial class V4L2VirtualCamera : IDisposable
                         int errno = Marshal.GetLastPInvokeError();
                         if (errno == Eintr) continue;
                         throw new VirtualCameraException(
-                            VirtualCameraError.SetupFailed,
+                            VirtualCameraError.WriteFailed,
                             $"{DevicePath}: V4L2 write failed: {new Win32Exception(errno).Message}");
                     }
                     if (written == 0)
                     {
                         throw new VirtualCameraException(
-                            VirtualCameraError.SetupFailed,
+                            VirtualCameraError.WriteFailed,
                             $"{DevicePath}: V4L2 write returned 0 bytes.");
                     }
                     offset += (int)written;

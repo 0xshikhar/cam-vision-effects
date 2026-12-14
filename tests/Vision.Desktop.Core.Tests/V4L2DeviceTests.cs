@@ -1,4 +1,4 @@
-using Vision.Desktop.VirtualCam;
+﻿using Vision.Desktop.VirtualCam;
 
 namespace Vision.Desktop.Core.Tests;
 
@@ -94,5 +94,15 @@ public class V4L2DeviceTests : IDisposable
         Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("vision"));
         Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("v4l2loopback"));
         Assert.False(V4L2DeviceLocator.IsVirtualCardLabel("USB Camera"));
+    }
+
+    [Theory]
+    [InlineData(0x00000002u | 0x00020000u, true)]
+    [InlineData(0x00000002u, false)]
+    [InlineData(0x00020000u, false)]
+    [InlineData(0u, false)]
+    public void VirtualCamera_RequiresOutputAndReadWriteCapabilities(uint caps, bool expected)
+    {
+        Assert.Equal(expected, V4L2VirtualCamera.SupportsOutput(caps));
     }
 }

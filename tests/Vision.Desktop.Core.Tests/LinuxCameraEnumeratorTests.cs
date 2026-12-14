@@ -1,4 +1,4 @@
-using Vision.Desktop.Sources;
+﻿using Vision.Desktop.Sources;
 
 namespace Vision.Desktop.Core.Tests;
 
@@ -35,6 +35,18 @@ public class LinuxCameraEnumeratorTests : IDisposable
         Assert.Equal(2, cameras.Count);
         Assert.Equal(new CameraInfo("/dev/video0", "USB Camera: USB Camera"), cameras[0]);
         Assert.Equal(new CameraInfo("/dev/video5", "Integrated Webcam"), cameras[1]);
+    }
+
+    [Fact]
+    public void FindAll_SkipsNode_WhenIndexUnreadable()
+    {
+        AddNode("video0", "USB Camera", "0");
+        AddNode("video1", "Integrated Webcam", "0");
+        File.SetUnixFileMode(Path.Combine(_root, "sys", "video0", "index"), UnixFileMode.None);
+
+        var cameras = LinuxCameraEnumerator.FindAll(Path.Combine(_root, "sys"), "/dev");
+
+        Assert.Equal([new CameraInfo("/dev/video1", "Integrated Webcam")], cameras);
     }
 
     [Fact]

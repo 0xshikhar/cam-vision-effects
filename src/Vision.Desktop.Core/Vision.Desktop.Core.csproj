@@ -17,4 +17,8 @@
     <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vision.Desktop.Core.Tests" />
+  </ItemGroup>
+
 </Project>

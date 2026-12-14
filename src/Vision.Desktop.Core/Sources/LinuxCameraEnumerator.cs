@@ -3,11 +3,10 @@ using System.IO;
 
 namespace Vision.Desktop.Sources;
 
-/// <summary>Wyszukuje kamery V4L2 na podstawie /sys/class/video4linux.</summary>
 public static class LinuxCameraEnumerator
 {
-    public const string SysfsRoot = "/sys/class/video4linux";
-    public const string DevRoot = "/dev";
+    public const string SysfsRoot = Video4LinuxSysfs.DefaultRoot;
+    public const string DevRoot = Video4LinuxSysfs.DefaultDevRoot;
 
     public static Task<IReadOnlyList<CameraInfo>> FindAllAsync() => Task.FromResult(FindAll());
 
@@ -17,42 +16,25 @@ public static class LinuxCameraEnumerator
     {
         if (!Directory.Exists(sysfsRoot)) return [];
 
-        var found = new List<(int Order, CameraInfo Info)>();
-        foreach (var directory in Directory.EnumerateDirectories(sysfsRoot, "video*"))
+        var cameras = new List<CameraInfo>();
+        foreach (var (_, nodeName, directory, name) in Video4LinuxSysfs.EnumerateNodes(sysfsRoot))
         {
-            var nodeName = Path.GetFileName(directory);
-            if (!nodeName.StartsWith("video", StringComparison.Ordinal) ||
-                !int.TryParse(nodeName[5..], NumberStyles.None, CultureInfo.InvariantCulture, out int order))
-                continue;
-
-            var nameFile = Path.Combine(directory, "name");
-            if (!File.Exists(nameFile)) continue;
-
-            string name;
-            try
-            {
-                name = File.ReadAllText(nameFile).Trim();
-            }
-            catch (IOException)
-            {
-                continue;
-            }
-
-            if (string.IsNullOrWhiteSpace(name) || IsVirtualDevice(name)) continue;
+            if (IsVirtualDevice(name)) continue;
 
             // Kamery UVC często mają dodatkowy węzeł metadanych (index > 0) – bierzemy tylko główny.
             var indexFile = Path.Combine(directory, "index");
-            if (File.Exists(indexFile) &&
-                int.TryParse(File.ReadAllText(indexFile).Trim(), out int index) && index != 0)
-                continue;
+            if (File.Exists(indexFile))
+            {
+                var indexText = Video4LinuxSysfs.TryReadTrimmed(indexFile);
+                if (indexText is null ||
+                    (int.TryParse(indexText, NumberStyles.None, CultureInfo.InvariantCulture, out int index) && index != 0))
+                    continue;
+            }
 
-            found.Add((order, new CameraInfo(Path.Combine(devRoot, nodeName), name)));
+            cameras.Add(new CameraInfo(Path.Combine(devRoot, nodeName), name));
         }
 
-        return found
-            .OrderBy(item => item.Order)
-            .Select(item => item.Info)
-            .ToList();
+        return cameras;
     }
 
     public static bool IsVirtualDevice(string name) =>
