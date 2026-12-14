@@ -10,9 +10,9 @@ public sealed class BackgroundItem : ObservableObject
 
     private string _name = string.Empty;
 
-    public BackgroundItem()
+    static BackgroundItem()
     {
-        Loc.LanguageChanged += () => OnPropertyChanged(nameof(Name));
+        Loc.LanguageChanged += () => None.OnPropertyChanged(nameof(Name));
     }
 
     public required string Name

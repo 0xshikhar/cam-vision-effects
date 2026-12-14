@@ -15,21 +15,29 @@ public class MattingProviderSelectionTests
 
         Assert.Equal("gpu-session", result.Session);
         Assert.Equal("CUDA", result.Provider);
-        Assert.Null(result.GpuError);
     }
 
     [Fact]
-    public void GpuFailure_FallsBackToCpuAndReportsReason()
+    public void GpuFailure_FallsBackToCpu()
     {
         var result = MattingProviderSelection.Create(
             useGpu: true,
             gpuProviderName: "CUDA",
-            createGpu: () => throw new InvalidOperationException("no CUDA provider"),
+            createGpu: () => throw new DllNotFoundException("no CUDA provider"),
             createCpu: () => "cpu-session");
 
         Assert.Equal("cpu-session", result.Session);
         Assert.Equal("CPU", result.Provider);
-        Assert.IsType<InvalidOperationException>(result.GpuError);
+    }
+
+    [Fact]
+    public void UnexpectedGpuFailure_Propagates()
+    {
+        Assert.Throws<InvalidOperationException>(() => MattingProviderSelection.Create(
+            useGpu: true,
+            gpuProviderName: "CUDA",
+            createGpu: () => throw new InvalidOperationException("broken provider"),
+            createCpu: () => "cpu-session"));
     }
 
     [Fact]
@@ -45,6 +53,5 @@ public class MattingProviderSelectionTests
         Assert.False(gpuAttempted);
         Assert.Equal("cpu-session", result.Session);
         Assert.Equal("CPU", result.Provider);
-        Assert.Null(result.GpuError);
     }
 }

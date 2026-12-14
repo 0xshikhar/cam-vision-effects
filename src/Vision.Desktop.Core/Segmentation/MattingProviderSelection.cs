@@ -1,12 +1,11 @@
+using Microsoft.ML.OnnxRuntime;
+
 namespace Vision.Desktop.Segmentation;
 
-/// <summary>
-/// Wybiera akcelerator wnioskowania modelu RVM. Jeśli akcelerator GPU jest niedostępny,
-/// sesja jest tworzona na CPU, a raportowany jest faktycznie aktywny provider.
-/// </summary>
+/// <summary>Wybiera akcelerator RVM; przy braku GPU tworzy sesję na CPU.</summary>
 public static class MattingProviderSelection
 {
-    public static (T Session, string Provider, Exception? GpuError) Create<T>(
+    public static (T Session, string Provider) Create<T>(
         bool useGpu,
         string gpuProviderName,
         Func<T> createGpu,
@@ -16,14 +15,14 @@ public static class MattingProviderSelection
         {
             try
             {
-                return (createGpu(), gpuProviderName, null);
+                return (createGpu(), gpuProviderName);
             }
-            catch (Exception ex) when (ex is not OutOfMemoryException)
+            catch (Exception ex) when (ex is OnnxRuntimeException or EntryPointNotFoundException or DllNotFoundException)
             {
-                return (createCpu(), "CPU", ex);
+                return (createCpu(), "CPU");
             }
         }
 
-        return (createCpu(), "CPU", null);
+        return (createCpu(), "CPU");
     }
 }

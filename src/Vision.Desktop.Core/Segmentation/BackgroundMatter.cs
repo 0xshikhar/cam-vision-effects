@@ -82,10 +82,9 @@ public sealed class BackgroundMatter : IDisposable
     private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu)
     {
         var isWindows = OperatingSystem.IsWindows();
-        var providerName = isWindows ? "DirectML" : "CUDA";
         var selected = MattingProviderSelection.Create(
             useGpu,
-            providerName,
+            "GPU",
             () =>
             {
                 using var options = new SessionOptions
