@@ -19,6 +19,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Virtual camera** - video is available to any application that supports DirectShow cameras. The app shows whether Teams, Zoom or another app is currently using it.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML) or on the CPU.
 - **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
+- **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
 
 ### Teleport effects
@@ -56,6 +57,14 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 2. Run the installer. Windows may display a SmartScreen warning because the installer is not signed with a code-signing certificate — select **More info → Run anyway**.
 3. The installer registers the virtual camera and adds firewall rules for **private** networks (TCP port 5000 and UDP port 5001).
 
+#### Updates
+
+Starting with version 2.1.1, Vision updates itself. Shortly after launch (and then at most once a day) it checks the [Releases](https://github.com/adamosmanski/Vision/releases) page. When a new version is available, a bar appears above the status bar and the installer is downloaded in the background. It is installed when you close Vision, or right away with **Install now** - Vision then restarts on its own. Windows asks for administrator permission each time, because the installer registers the virtual camera.
+
+Before running, every downloaded installer is checked against the size and SHA-256 published on GitHub. In **Settings → Updates** you can choose *Download and install automatically*, *Notify me only* or *Don't check for updates*, and check manually with **Check now**.
+
+Versions 2.1.0 and older cannot update themselves - install the latest version manually once.
+
 ### Phone
 
 1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
@@ -73,7 +82,7 @@ On the computer:
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds`.
 - **Teleport** lets you pick the effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on.
-- **Settings** - default mirroring per source, start with Windows, start minimized, remember the last background and source, GPU/CPU for background removal, and the language.
+- **Settings** - default mirroring per source, start with Windows, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates.
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready or in use.
 
 On the phone, resolution, quality and language are in **Settings** (gear icon). Swipe the panel down to close it.
@@ -100,6 +109,10 @@ The preview window displays exactly what other people see. When the source disco
 - Lower the resolution or image quality on your phone.
 - Disable battery optimization restrictions for Vision in your phone's battery settings.
 
+**Update is not installed**
+- Windows asks for administrator permission (UAC) before installing. If you select **No**, the update is postponed - the bar returns the next time you start Vision.
+- Check that **Settings → Updates** is not set to *Don't check for updates* and that the version was not skipped. **Check now** ignores skipped versions.
+
 **Video freezes when the phone screen turns off**
 - Android stops the camera when the application moves to the background. Vision prevents the screen from turning off automatically, but manually locking your phone will interrupt streaming.
 
@@ -119,6 +132,17 @@ The virtual camera requires one-time Softcam registration (run as administrator)
 ```bash
 regsvr32 third_party\softcam\softcam.dll
 ```
+
+### Building a release
+
+```powershell
+dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=<version> installer\vision.iss
+```
+
+The installer is saved as `artifacts/Vision-Setup-<version>.exe`. The desktop version is set in `Directory.Build.props`; the Android version in `src/Vision.Mobile/Vision.Mobile.csproj`.
+
+For automatic updates to find a new version, the GitHub release must contain a file named exactly `Vision-Setup-<version>.exe` and must not be marked as a pre-release.
 
 ### Repository structure
 

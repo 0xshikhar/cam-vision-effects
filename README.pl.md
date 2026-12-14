@@ -14,6 +14,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow. Aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML) albo na procesorze.
 - **Teleportacja** - znikanie i pojawianie się z jednym z 13 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **11 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski, włoski, czeski, turecki, japoński i chiński uproszczony; zmiana bez restartu.
 
 ### Efekty teleportacji
@@ -51,6 +52,14 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 2. Uruchom instalator. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany certyfikatem - wybierz **Więcej informacji → Uruchom mimo to**.
 3. Instalator rejestruje kamerę wirtualną i dodaje reguły zapory dla sieci **prywatnych** (porty TCP 5000 i UDP 5001).
 
+#### Aktualizacje
+
+Od wersji 2.1.1 Vision aktualizuje się sam. Chwilę po uruchomieniu (a potem najwyżej raz na dobę) sprawdza zakładkę [Releases](https://github.com/adamosmanski/Vision/releases). Gdy pojawi się nowa wersja, nad paskiem stanu wyświetla się pasek, a instalator pobiera się w tle. Instaluje się po zamknięciu Vision albo od razu po kliknięciu **Zainstaluj teraz** - wtedy Vision sam uruchomi się ponownie. Windows za każdym razem prosi o uprawnienia administratora, bo instalator rejestruje kamerę wirtualną.
+
+Przed uruchomieniem każdy pobrany instalator jest sprawdzany pod kątem rozmiaru i sumy SHA-256 opublikowanej na GitHubie. W **Ustawieniach → Aktualizacje** możesz wybrać *Pobieraj i instaluj automatycznie*, *Tylko powiadamiaj* lub *Nie sprawdzaj aktualizacji*, a także sprawdzić ręcznie przyciskiem **Sprawdź teraz**.
+
+Wersje 2.1.0 i starsze nie zaktualizują się same - raz zainstaluj najnowszą wersję ręcznie.
+
 ### Telefon
 
 1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
@@ -68,7 +77,7 @@ Po stronie komputera:
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds`.
 - **Teleportacja** pozwala wybrać efekt (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło.
-- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z Windows, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła oraz język.
+- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z Windows, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy w użyciu.
 
 Na telefonie rozdzielczość, jakość i język są w **Ustawieniach** (ikona koła zębatego). Panel zamkniesz, zsuwając go w dół.
@@ -95,6 +104,10 @@ Podgląd w oknie pokazuje dokładnie to, co widzą inni. Po rozłączeniu źród
 - Obniż rozdzielczość lub jakość na telefonie.
 - W ustawieniach baterii telefonu wyłącz ograniczenia dla Vision.
 
+**Aktualizacja się nie instaluje**
+- Przed instalacją Windows prosi o uprawnienia administratora (UAC). Jeśli wybierzesz **Nie**, aktualizacja zostanie odłożona - pasek wróci przy następnym uruchomieniu Vision.
+- Sprawdź, czy w **Ustawieniach → Aktualizacje** nie jest wybrane *Nie sprawdzaj aktualizacji* i czy wersja nie została pominięta. **Sprawdź teraz** uwzględnia też pominięte wersje.
+
 **Obraz zamarza po wygaszeniu ekranu telefonu**
 - Android zatrzymuje aparat, gdy aplikacja przechodzi w tło. Vision nie pozwala ekranowi zgasnąć samoczynnie, ale ręczne zablokowanie telefonu przerwie przesyłanie.
 
@@ -114,6 +127,17 @@ Kamera wirtualna wymaga jednorazowej rejestracji Softcama (jako administrator):
 ```bash
 regsvr32 third_party\softcam\softcam.dll
 ```
+
+### Budowanie wydania
+
+```powershell
+dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=<wersja> installer\vision.iss
+```
+
+Instalator trafia do `artifacts/Vision-Setup-<wersja>.exe`. Wersja aplikacji na Windows jest ustawiona w `Directory.Build.props`, a aplikacji na Androida w `src/Vision.Mobile/Vision.Mobile.csproj`.
+
+Żeby automatyczne aktualizacje znalazły nową wersję, wydanie na GitHubie musi zawierać plik o nazwie dokładnie `Vision-Setup-<wersja>.exe` i nie może być oznaczone jako pre-release.
 
 ### Struktura repozytorium
 
