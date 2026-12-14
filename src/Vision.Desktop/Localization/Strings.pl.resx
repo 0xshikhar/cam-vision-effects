@@ -113,4 +113,24 @@
   <data name="Window.Maximize" xml:space="preserve"><value>Maksymalizuj</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>Przywróć w dół</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Zamknij</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Dostępna jest nowa wersja Vision: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Pobieranie wersji {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Wersja {0} jest gotowa. Zainstaluje się po zamknięciu Vision.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Aktualizuj</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Zainstaluj teraz</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>Co nowego</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Pomiń tę wersję</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Ukryj</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Sprawdzanie aktualizacji…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>Masz najnowszą wersję ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Nie udało się sprawdzić aktualizacji: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Nie udało się pobrać aktualizacji: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>Pobrany plik jest uszkodzony lub niezgodny – aktualizacja przerwana.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>Aktualizacja została anulowana.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Pobieraj i instaluj automatycznie</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Tylko powiadamiaj</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Nie sprawdzaj aktualizacji</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
 </root>

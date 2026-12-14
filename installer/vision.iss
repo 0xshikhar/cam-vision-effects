@@ -1,12 +1,4 @@
-﻿; Instalator Vision dla Windows (Inno Setup 6).
-;
-; Budowanie (z katalogu głównego repozytorium):
-;   dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
-;   iscc /DAppVersion=2.1.0 installer/vision.iss
-;
-; Wynik: artifacts/Vision-Setup-<wersja>.exe
-
-#ifndef AppVersion
+﻿#ifndef AppVersion
   #define AppVersion "2.1.0"
 #endif
 
@@ -18,7 +10,6 @@
 #define DiscoveryPort "5001"
 
 [Setup]
-; Stały identyfikator aplikacji: po nim instalator rozpoznaje aktualizację. Nie zmieniać.
 AppId={{1558DABA-E54F-4EA2-8396-BDFACDA4CD25}
 AppName={#AppName}
 AppVersion={#AppVersion}
@@ -37,16 +28,12 @@ OutputBaseFilename=Vision-Setup-{#AppVersion}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-; Rejestracja kamery wirtualnej i reguły zapory wymagają uprawnień administratora
 PrivilegesRequired=admin
-; Zamyka uruchomione Vision przed aktualizacją. Tylko pliki .exe: softcam.dll bywa załadowany przez Teams/Zoom/przeglądarkę
-; (to on jest kamerą wirtualną), a takich aplikacji instalator nie potrafi zamknąć.
 CloseApplications=yes
 CloseApplicationsFilter=*.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-; Wybór języka kreatora na starcie (domyślnie podpowiada język systemu)
 ShowLanguageDialog=yes
 
 [Languages]
@@ -88,7 +75,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\artifacts\pc\*"; DestDir: "{app}"; Excludes: "softcam.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
-; Kamera wirtualna: jeśli plik jest zajęty przez aplikację do rozmów, zostanie podmieniony przy restarcie komputera.
 Source: "..\artifacts\pc\softcam.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -99,12 +85,9 @@ Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-; Kamera wirtualna „DirectShow Softcam”
 Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\softcam.dll"""; \
   StatusMsg: "{cm:RegisterCamera}"; Flags: runhidden waituntilterminated
 
-; Zapora: najpierw usuwamy stare reguły (przy aktualizacji), potem dodajemy nowe.
-; Tylko sieci prywatne: w publicznych sieciach (kawiarnia, hotel) porty pozostają zamknięte.
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (obraz)"""; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (wykrywanie)"""; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; \
@@ -115,8 +98,15 @@ Filename: "{sys}\netsh.exe"; \
   Flags: runhidden waituntilterminated
 
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: ShouldRelaunch
 
 [UninstallRun]
 Filename: "{sys}\regsvr32.exe"; Parameters: "/u /s ""{app}\softcam.dll"""; Flags: runhidden waituntilterminated; RunOnceId: "UnregisterSoftcam"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (obraz)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallFrames"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (wykrywanie)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallDiscovery"
+
+[Code]
+function ShouldRelaunch: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;

@@ -29,7 +29,6 @@ public sealed class SoftcamCamera : IDisposable
         }
     }
 
-    /// <summary>Czy jakaś aplikacja (Teams, Zoom, Discord...) pobiera teraz obraz z kamery wirtualnej.</summary>
     public bool IsConnected
     {
         get
