@@ -9,8 +9,6 @@ using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Sources;
 
-public sealed record CameraInfo(string Id, string Name);
-
 public sealed class LocalCamera : IAsyncDisposable
 {
     private const uint PreferredWidth = 1280;
