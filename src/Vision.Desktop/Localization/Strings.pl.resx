@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Pomoc</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Ustawienia</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Tło</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleportacja</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Efekty specjalne</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Obróć w lewo</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Obróć w prawo</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Odbij lustrzanie</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otwarta dłoń (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Kciuk w górę (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Nie udało się wczytać rozpoznawania gestów: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – przytrzymaj gest dłoni przez około pół sekundy, żeby się teleportować (włącz w panelu Efekty specjalne)</value></data>
 </root>

@@ -58,15 +58,12 @@ public class GestureTests
         Assert.False(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(0), canTrigger: true));
         Assert.False(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(200), canTrigger: true));
 
-        // Brief single missed frame within grace period should preserve hold progress
         Assert.False(tracker.Update(null, TeleportGesture.Peace, TimeSpan.FromMilliseconds(300), canTrigger: true));
         Assert.True(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(420), canTrigger: true));
 
-        // Holding continuously or re-detecting during cooldown must not retrigger
         Assert.False(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(700), canTrigger: true));
         Assert.False(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(1500), canTrigger: true));
 
-        // After cooldown, a fresh hold triggers again
         Assert.False(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(2500), canTrigger: true));
         Assert.True(tracker.Update(TeleportGesture.Peace, TeleportGesture.Peace, TimeSpan.FromMilliseconds(2950), canTrigger: true));
     }
@@ -116,9 +113,8 @@ public class GestureTests
         bool pinkyExtended)
     {
         var pts = new LandmarkPoint[21];
-        pts[0] = new(112, 190, 0); // Wrist
+        pts[0] = new(112, 190, 0);
 
-        // Thumb (1..4)
         pts[1] = new(95, 175, 0);
         pts[2] = new(82, 155, 0);
         if (thumbExtended)

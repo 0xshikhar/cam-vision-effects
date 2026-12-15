@@ -2,9 +2,6 @@ using System;
 
 namespace Vision.Desktop.Gestures;
 
-/// <summary>
-/// Tracks sustained gesture holds with brief frame-drop tolerance and post-trigger cooldown.
-/// </summary>
 public sealed class GestureHoldTracker
 {
     private readonly TimeSpan _holdDuration;

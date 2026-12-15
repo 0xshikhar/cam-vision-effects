@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Ajuda</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Configurações</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Fundo</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teletransporte</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Efeitos especiais</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Girar para a esquerda</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Girar para a direita</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Espelhar</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palma aberta (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Joinha (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Não foi possível carregar a detecção de gestos: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – mantenha um gesto com a mão por cerca de meio segundo para se teletransportar (ative no painel Efeitos especiais)</value></data>
 </root>

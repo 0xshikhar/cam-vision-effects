@@ -10,10 +10,6 @@ using OpenCvSharp;
 
 namespace Vision.Desktop.Gestures;
 
-/// <summary>
-/// Two-stage ONNX hand detector (palm detection + 21-point hand landmarks) that classifies
-/// the dominant visible hand gesture on a BGR frame.
-/// </summary>
 public sealed class HandGestureDetector : IDisposable
 {
     public const int PalmSize = 192;

@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Aide</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Paramètres</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Arrière-plan</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Téléportation</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Effets spéciaux</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Pivoter à gauche</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Pivoter à droite</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Effet miroir</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Paume ouverte (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Pouce levé (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Impossible de charger la détection des gestes : {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – maintenez un geste de la main environ une demi-seconde pour vous téléporter (à activer dans le panneau Effets spéciaux)</value></data>
 </root>

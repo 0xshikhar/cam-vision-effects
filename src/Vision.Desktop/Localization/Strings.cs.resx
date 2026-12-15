@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Nápověda</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Nastavení</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Pozadí</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Speciální efekty</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Otočit doleva</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Otočit doprava</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Zrcadlit</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otevřená dlaň (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Palec nahoru (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Nepodařilo se načíst rozpoznávání gest: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – podržte gesto ruky asi půl sekundy a teleportujete se (zapněte v panelu Speciální efekty)</value></data>
 </root>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+- **Hand gesture teleport** - trigger the teleport effect with a hand gesture instead of the **T** key: peace sign, open palm or thumbs up, held for about half a second. Turn it on in the Special effects panel; off by default. Thanks to @Vaibhavsolanki1 for the contribution!
+- The **Teleport** panel is now called **Special effects**.
+- Gesture detection runs in the background on the GPU or CPU (same setting as background removal) and does not slow down the video.
+- Android app unchanged and stays at 2.0.0.
+
 ## 2.1.1
 
 - **Automatic updates** - the desktop app checks GitHub for a new version, downloads it in the background and installs it when you close Vision (or right away with "Install now"). The installer is verified (size and SHA-256) before running.

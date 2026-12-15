@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Help</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Background</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Special effects</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Rotate left</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Rotate right</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Mirror</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Open palm (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Thumbs up (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Couldn't load hand gesture detection: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – hold a hand gesture for about half a second to teleport (turn it on in the Special effects panel)</value></data>
 </root>
