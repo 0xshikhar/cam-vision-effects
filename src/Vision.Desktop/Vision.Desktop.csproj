@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
     <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
   </ItemGroup>
 

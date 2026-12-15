@@ -60,7 +60,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Stats = string.Empty;
         VirtualCameraStatus = string.Empty;
 
-        Sources = new SourcesViewModel(_settings);
+        Sources = new SourcesViewModel(_settings, LocalCamera.FindAllAsync);
         Sources.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
         Sources.SourceChanged += item => _ = SwitchSourceAsync(item);
 
