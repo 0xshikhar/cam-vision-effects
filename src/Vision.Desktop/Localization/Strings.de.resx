@@ -133,4 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nicht nach Updates suchen</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Mit Handgeste auslösen (~0,5 s halten)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Peace-Zeichen (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Offene Handfläche (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Daumen hoch (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Handgestenerkennung konnte nicht geladen werden: {0}</value></data>
 </root>

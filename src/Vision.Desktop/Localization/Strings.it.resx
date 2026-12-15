@@ -133,4 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Non cercare aggiornamenti</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aggiornamenti</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Controlla ora</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Attiva con gesto della mano (tieni ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Segno di pace (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palmo aperto (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Pollice in su (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Impossibile caricare il rilevamento dei gesti: {0}</value></data>
 </root>
