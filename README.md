@@ -7,7 +7,7 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC, with custom backgrounds and 13 teleport effects.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 13 teleport effects.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux) in Teams, Zoom, Discord, OBS, or any browser.
 
@@ -45,7 +45,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | | Minimum |
 |---|---|
 | Computer (Windows) | Windows 10 or 11, 64-bit |
-| Computer (Linux) | Linux x64 (X11, or Wayland through XWayland), .NET SDK 10.0.1xx or newer feature band |
+| Computer (Linux, experimental) | Linux x64 (X11, or Wayland through XWayland), .NET SDK 10.0.403 or newer (see `global.json`) |
 | Phone | Android 6.0 or later, with a camera |
 | Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi) |
 | Custom backgrounds (Windows) | A graphics card supporting DirectX 12 is recommended |
@@ -96,7 +96,9 @@ On the phone, resolution, quality and language are in **Settings** (gear icon). 
 
 The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
 
-## Linux port
+## Linux port (experimental)
+
+> **Experimental:** Linux support is new in Vision 3.0 and may have rough edges. Please report issues.
 
 The Linux desktop host is a first-class Avalonia UI application sharing the portable pipeline with the Windows WPF host. The Android app and the wire protocol are unchanged, so the stock APK and `tools/Vision.TestSender` work against the Linux host with no phone-side changes.
 
@@ -113,7 +115,7 @@ What differs from Windows:
 
 ## Linux build and run
 
-Requires the .NET SDK 10.0.1xx (or a newer feature band); `global.json` requests `10.0.100` with `rollForward: latestFeature`, so an installed 10.0.116 works while Windows developers can still use a newer feature band. The Linux solution excludes `Vision.Mobile` (the MAUI Android workload is not required) and the Windows WPF project.
+Requires the .NET SDK 10.0.403 or newer; `global.json` requests `10.0.403` with `rollForward: latestFeature`. The Linux solution excludes `Vision.Mobile` (the MAUI Android workload is not required) and the Windows WPF project.
 
 ```bash
 dotnet build Vision.Linux.slnx
@@ -286,7 +288,7 @@ sudo firewall-cmd --list-ports
 
 ## Building from source
 
-Requirements (Windows): Visual Studio 2026 with the **.NET desktop development** and **.NET Multi-platform App UI development (MAUI)** workloads, along with the Android SDK. The .NET SDK version is specified in `global.json` (currently `10.0.100`, `rollForward: latestFeature`; any 10.0.1xx or newer installed feature band is accepted).
+Requirements (Windows): Visual Studio 2026 with the **.NET desktop development** and **.NET Multi-platform App UI development (MAUI)** workloads, along with the Android SDK. The .NET SDK version is specified in `global.json`.
 
 ```bash
 git clone https://github.com/adamosmanski/Vision.git
