@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text.Json;
 
 namespace Vision.Desktop.Settings;
@@ -10,6 +10,10 @@ public sealed class AppSettings
     public string? TeleportStyle { get; set; }
 
     public string? TeleportColor { get; set; }
+
+    public bool GestureTeleportEnabled { get; set; } = true;
+
+    public int TeleportGesture { get; set; }
 
     public string? LastSource { get; set; }
 

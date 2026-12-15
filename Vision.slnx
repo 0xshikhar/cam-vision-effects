@@ -5,6 +5,7 @@
     <Project Path="src/Vision.Protocol/Vision.Protocol.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Vision.Desktop.Tests/Vision.Desktop.Tests.csproj" />
     <Project Path="tests/Vision.Protocol.Tests/Vision.Protocol.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

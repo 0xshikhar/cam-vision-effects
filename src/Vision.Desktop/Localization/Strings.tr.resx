@@ -133,4 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Güncellemeleri denetleme</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Açık avuç içi (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Başparmak yukarı (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>El hareketi algılama yüklenemedi: {0}</value></data>
 </root>

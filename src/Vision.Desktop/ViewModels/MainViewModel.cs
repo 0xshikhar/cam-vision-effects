@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
@@ -8,6 +8,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Vision.Desktop.Gestures;
 using Vision.Desktop.Localization;
 using Vision.Desktop.Networking;
 using Vision.Desktop.Services;
@@ -24,6 +25,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly FrameReceiver _receiver = new(Ports.Frames);
     private readonly DiscoveryResponder _discovery = new(Ports.Frames);
     private readonly FramePipeline _pipeline = new();
+    private readonly GestureTeleportService _gestures = new();
     private readonly Dispatcher _dispatcher = Application.Current.Dispatcher;
     private readonly DispatcherTimer _statsTimer = new() { Interval = TimeSpan.FromSeconds(1) };
 
@@ -69,12 +71,25 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings);
         Updates = new UpdatesViewModel(_settings);
+
+        _gestures.IsEnabled = _settings.GestureTeleportEnabled;
+        _gestures.TargetGesture = ParseGesture(_settings.TeleportGesture);
+        _gestures.UseGpu = _settings.UseGpu;
+        _gestures.LoadFailed += message => _dispatcher.BeginInvoke(() =>
+            Status = Loc.T("Gesture.LoadFailed", message));
+        _pipeline.PreBackgroundFrame += frame => _gestures.Submit(frame, _pipeline.Teleport);
+
         Backgrounds.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
             {
                 TeleportCommand.NotifyCanExecuteChanged();
                 OnPropertyChanged(nameof(TeleportHint));
+                _gestures.CanTrigger = Backgrounds.IsActive;
+                if (Backgrounds.IsActive)
+                    _ = _gestures.EnsureLoadedAsync();
+                else
+                    _gestures.ResetTracking();
             }
         };
 
@@ -219,6 +234,47 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    public IReadOnlyList<LocalizedText> GestureOptions { get; } =
+    [
+        new(() => Loc.T("Gesture.Peace")),
+        new(() => Loc.T("Gesture.OpenPalm")),
+        new(() => Loc.T("Gesture.ThumbsUp")),
+    ];
+
+    public bool GestureTeleportEnabled
+    {
+        get => _settings.GestureTeleportEnabled;
+        set
+        {
+            if (_settings.GestureTeleportEnabled == value) return;
+            _settings.GestureTeleportEnabled = value;
+            _settings.Save();
+            _gestures.IsEnabled = value;
+            if (value)
+                _ = _gestures.EnsureLoadedAsync();
+            else
+                _gestures.ResetTracking();
+            OnPropertyChanged();
+        }
+    }
+
+    public int GestureOptionIndex
+    {
+        get => (int)ParseGesture(_settings.TeleportGesture);
+        set
+        {
+            if (value < 0 || value >= GestureOptions.Count || _settings.TeleportGesture == value) return;
+            _settings.TeleportGesture = value;
+            _settings.Save();
+            _gestures.TargetGesture = ParseGesture(value);
+            _gestures.ResetTracking();
+            OnPropertyChanged();
+        }
+    }
+
+    private static TeleportGesture ParseGesture(int value) =>
+        Enum.IsDefined(typeof(TeleportGesture), value) ? (TeleportGesture)value : TeleportGesture.Peace;
+
     public IReadOnlyList<LocalizedText> MattingDevices { get; } =
     [
         new(() => Loc.T("Matting.Gpu")),
@@ -257,7 +313,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _settings.UseGpu = useGpu;
             _settings.Save();
             OnPropertyChanged();
+            _gestures.UseGpu = useGpu;
             _ = Backgrounds.ReloadModelAsync();
+            _ = _gestures.ReloadModelAsync();
         }
     }
 
@@ -509,6 +567,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _receiver.Dispose();
         _discovery.Dispose();
         _virtualCamera?.Dispose();
+        _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
         Updates.InstallOnExit();

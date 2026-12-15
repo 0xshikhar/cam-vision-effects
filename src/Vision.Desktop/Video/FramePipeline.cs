@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -25,6 +25,8 @@ public sealed class FramePipeline : IDisposable
     private volatile bool _mirror;
     public double ProcessingMs { get; private set; }
     public double MattingMs => _compositor?.MattingMs ?? 0;
+    public event Action<byte[]>? PreBackgroundFrame;
+
     public event Action<byte[]>? FrameReady;
 
     public event Action<string>? StageFailed;
@@ -75,6 +77,7 @@ public sealed class FramePipeline : IDisposable
 
                 if (compose(rotation, _mirror))
                 {
+                    PreBackgroundFrame?.Invoke(_output);
                     ApplyBackground();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
                     FrameReady?.Invoke(_output);

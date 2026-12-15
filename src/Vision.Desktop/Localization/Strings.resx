@@ -133,4 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Don't check for updates</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Trigger with hand gesture (hold ~0.5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Peace sign (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Open palm (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Thumbs up (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Couldn't load hand gesture detection: {0}</value></data>
 </root>
