@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.0.0
+
+### Linux (experimental)
+
+- **Vision for Linux** - a native desktop app for Linux x64 (Avalonia UI) with the same features as on Windows: phone and computer cameras, custom backgrounds, all 13 teleport effects, hand gestures and 11 languages. Thanks to @M4ss1ck for the port!
+- **AppImage** - one file to download and run, with .NET and all libraries included. `--setup-camera` and `--setup-firewall` set up the virtual camera and the firewall.
+- **Virtual camera** through `v4l2loopback` (a camera named "Vision").
+- Background removal and gestures run on the CPU, or on an NVIDIA GPU with a CUDA build.
+
+### Windows and Linux
+
+- **Background blur** - a new "Blur" tile in the Background panel, with a strength slider. You stay sharp, the rest of the room is blurred.
+- **New Image panel**:
+  - **Image correction** - automatic correction (white balance and contrast) plus brightness, contrast and white balance sliders.
+  - **Auto framing** - the frame smoothly follows you, also without a custom background.
+  - **Digital zoom and position** - zoom in up to 300% and move the frame horizontally and vertically.
+- **System tray icon** - minimize Vision to the tray; double-click to bring it back; quick menu with Teleport and Exit.
+- **Global teleport shortcut** - teleport from any app: Ctrl+Alt+T on Windows, Ctrl+Alt+Shift+T on Linux (X11).
+- The app version is shown next to the name in the app's title bar.
+- **Hand gesture teleport** - trigger the teleport effect with a hand gesture instead of the **T** key: peace sign, open palm or thumbs up, held for about half a second. Turn it on in the Special effects panel; off by default. Thanks to @Vaibhavsolanki1 for the contribution!
+- The **Teleport** panel is now called **Special effects**.
+- Gesture detection runs in the background on the GPU or CPU (same setting as background removal) and does not slow down the video.
+- The app's core (video pipeline, effects, backgrounds, gestures) is now shared between Windows and Linux.
+
+### Windows
+
+- **Update notifications** - a system notification when a new version is available or ready to install, also when Vision is in the tray.
+
+### Phone (Android)
+
+- Unchanged - stays at 2.0.0 and works with both Windows and Linux.
+
 ## 2.1.1
 
 - **Automatic updates** - the desktop app checks GitHub for a new version, downloads it in the background and installs it when you close Vision (or right away with "Install now"). The installer is verified (size and SHA-256) before running.

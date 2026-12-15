@@ -1,4 +1,4 @@
-namespace Vision.Desktop.Effects;
+namespace Vision.Desktop.Core.Effects;
 
 public readonly record struct TeleportFrame(bool IsActive, bool IsHidden, float Progress, bool IsAppearing)
 {

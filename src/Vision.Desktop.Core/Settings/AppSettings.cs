@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using System.Text.Json;
 
-namespace Vision.Desktop.Settings;
+namespace Vision.Desktop.Core.Settings;
 
 public sealed class AppSettings
 {
@@ -11,6 +11,10 @@ public sealed class AppSettings
 
     public string? TeleportColor { get; set; }
 
+    public bool GestureTeleportEnabled { get; set; }
+
+    public int TeleportGesture { get; set; }
+
     public string? LastSource { get; set; }
 
     public bool MirrorCameras { get; set; } = true;
@@ -19,11 +23,35 @@ public sealed class AppSettings
 
     public bool StartMinimized { get; set; }
 
+    public bool MinimizeToTray { get; set; } = true;
+
+    public bool GlobalTeleportHotkey { get; set; } = true;
+
     public bool RememberSession { get; set; } = true;
 
     public bool UseGpu { get; set; } = true;
 
     public string? Language { get; set; }
+
+    public string? LastRunVersion { get; set; }
+
+    public int BlurStrength { get; set; } = 60;
+
+    public bool AutoAdjust { get; set; }
+
+    public int Brightness { get; set; }
+
+    public int Contrast { get; set; }
+
+    public int WhiteBalance { get; set; }
+
+    public bool AutoFrame { get; set; }
+
+    public int Zoom { get; set; } = 100;
+
+    public int PanX { get; set; }
+
+    public int PanY { get; set; }
 
     public int UpdateMode { get; set; }
 

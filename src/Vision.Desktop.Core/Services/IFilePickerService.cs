@@ -1,4 +1,4 @@
-﻿namespace Vision.Desktop.Services;
+﻿namespace Vision.Desktop.Core.Services;
 
 public interface IFilePickerService
 {

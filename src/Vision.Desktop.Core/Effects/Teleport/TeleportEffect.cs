@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 using OpenCvSharp;
 
-namespace Vision.Desktop.Effects.Teleport;
+namespace Vision.Desktop.Core.Effects.Teleport;
 
 public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisposable
 {

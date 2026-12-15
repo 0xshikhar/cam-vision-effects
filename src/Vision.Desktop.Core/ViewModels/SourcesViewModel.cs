@@ -3,11 +3,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using Vision.Desktop.Settings;
-using Vision.Desktop.Sources;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Settings;
+using Vision.Desktop.Core.Sources;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.ViewModels;
+namespace Vision.Desktop.Core.ViewModels;
 
 public sealed partial class SourcesViewModel(
     AppSettings settings,

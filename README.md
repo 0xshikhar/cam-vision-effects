@@ -19,6 +19,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
 - **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
+- **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
 
@@ -68,9 +69,18 @@ Before running, every downloaded installer is checked against the size and SHA-2
 
 Versions 2.1.0 and older cannot update themselves - install the latest version manually once.
 
-### Computer (Linux)
+### Computer (Linux, experimental)
 
-Build and run from source with the .NET 10 SDK (see [Linux build and run](#linux-build-and-run)). The virtual camera needs the `v4l2loopback` kernel module with `card_label="Vision"` (see [Linux virtual camera](#linux-virtual-camera)).
+1. Download `Vision-<version>-x86_64.AppImage` from the [Releases](https://github.com/adamosmanski/Vision/releases) page.
+2. Make it executable and set up the virtual camera and the firewall (once; asks for your password):
+   ```bash
+   chmod +x Vision-<version>-x86_64.AppImage
+   ./Vision-<version>-x86_64.AppImage --setup-camera
+   ./Vision-<version>-x86_64.AppImage --setup-firewall
+   ```
+3. Start Vision by double-clicking the file or with `./Vision-<version>-x86_64.AppImage`.
+
+The AppImage includes .NET and all libraries, so nothing else needs to be installed. "Start with the system" works with the AppImage too - keep the file in one place (for example `~/Applications`). Automatic updates are available only on Windows - on Linux, download new versions from the Releases page. You can also build from source (see [Linux build and run](#linux-build-and-run)). More about the virtual camera in [Linux virtual camera](#linux-virtual-camera).
 
 ### Phone
 
@@ -88,7 +98,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux.
-- **Teleport** lets you pick the effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 
@@ -105,7 +115,7 @@ The Linux desktop host is a first-class Avalonia UI application sharing the port
 What differs from Windows:
 
 - **UI shell**: Avalonia 11 (`src/Vision.Desktop.Linux`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
-- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, concealment and matting math, localization and settings. The WPF project (`src/Vision.Desktop`) still builds the Windows host with DirectShow and DirectML.
+- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
 - **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line reports the active provider (`CUDA` or `CPU`, `DirectML` on Windows).
@@ -308,7 +318,7 @@ regsvr32 third_party\softcam\softcam.dll
 ### Building a release
 
 ```powershell
-dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
+dotnet publish src/Vision.Desktop.Windows -c Release -r win-x64 --self-contained true -o artifacts/pc
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=<version> installer\vision.iss
 ```
 
@@ -316,13 +326,21 @@ The installer is saved as `artifacts/Vision-Setup-<version>.exe`. The desktop ve
 
 For automatic updates to find a new version, the GitHub release must contain a file named exactly `Vision-Setup-<version>.exe` and must not be marked as a pre-release.
 
+Linux AppImage (on Linux or in WSL, with the .NET 10 SDK and `curl`):
+
+```bash
+bash scripts/linux/build-appimage.sh <version>
+```
+
+The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`. The script downloads `appimagetool` on first use.
+
 ### Repository structure
 
 ```
 src/
   Vision.Protocol/        shared protocol for phone and computer (frames, discovery, ports)
   Vision.Desktop.Core/    portable pipeline for desktop hosts (networking, video, effects, backgrounds, matting, localization, settings, Linux V4L2/V4L2loopback helpers)
-  Vision.Desktop/         Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
+  Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
   Vision.Desktop.Linux/   Linux application (Avalonia, MVVM): V4L2 cameras, v4l2loopback softcam, XDG autostart
   Vision.Mobile/          Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/                    unit tests (protocol and desktop core/headless pipeline)

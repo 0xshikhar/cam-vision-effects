@@ -1,4 +1,4 @@
-﻿using Vision.Desktop.Sources;
+﻿using Vision.Desktop.Core.Sources;
 
 namespace Vision.Desktop.Core.Tests;
 

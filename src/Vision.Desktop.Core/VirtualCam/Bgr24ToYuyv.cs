@@ -1,6 +1,5 @@
-namespace Vision.Desktop.VirtualCam;
+namespace Vision.Desktop.Core.VirtualCam;
 
-/// <summary>Konwersja BGR24 (wyjście Vision) do pakowanego YUYV 4:2:2 używanego przez v4l2loopback.</summary>
 public static class Bgr24ToYuyv
 {
     public const int BytesPerPixel = 2;

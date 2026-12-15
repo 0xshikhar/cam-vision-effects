@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Hilfe</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Hintergrund</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Spezialeffekte</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Nach links drehen</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Nach rechts drehen</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Spiegeln</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Mit dem System starten</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Wähle in Teams, Zoom, Discord oder OBS die virtuelle Kamera „Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Kein Bild? Prüfe, ob dein Benutzer in der Gruppe video ist und keine andere App die Kamera verwendet.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Mit Handgeste auslösen (~0,5 s halten)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Peace-Zeichen (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Offene Handfläche (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Daumen hoch (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Handgestenerkennung konnte nicht geladen werden: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – eine Handgeste etwa eine halbe Sekunde halten, um dich zu teleportieren (im Bereich Spezialeffekte aktivieren)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Bild</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Bildkorrektur</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Automatische Korrektur</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Weißabgleich (kalt – warm)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Bildausschnitt</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Automatischer Bildausschnitt</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Der Ausschnitt folgt dir. Beim ersten Start wird das Modell geladen (einige Sekunden).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Horizontale Position</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Vertikale Position</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Zurücksetzen</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Automatischer Bildausschnitt konnte nicht gestartet werden: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Bildverarbeitung fehlgeschlagen: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Unschärfe</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Stärke der Unschärfe</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Hintergrundunschärfe aktiv ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Vision anzeigen</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Infobereich und Tastenkürzel</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>In den Infobereich minimieren</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Globales Teleport-Tastenkürzel ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Tastenkürzel {0} konnte nicht festgelegt werden – eine andere App verwendet es.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Neue Version von Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – Teleport aus jeder App</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision wurde auf Version {0} aktualisiert.</value></data>
 </root>

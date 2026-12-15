@@ -1,4 +1,4 @@
-namespace Vision.Desktop.Effects.Teleport;
+namespace Vision.Desktop.Core.Effects.Teleport;
 
 public static class Easing
 {

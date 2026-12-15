@@ -5,7 +5,7 @@ using System.Text;
 
 using OpenCvSharp;
 
-namespace Vision.Desktop.Video;
+namespace Vision.Desktop.Core.Video;
 
 public sealed class FrameComposer : IDisposable
 {

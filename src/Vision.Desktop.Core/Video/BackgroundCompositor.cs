@@ -2,34 +2,37 @@
 
 using OpenCvSharp;
 
-using Vision.Desktop.Backgrounds;
-using Vision.Desktop.Effects;
-using Vision.Desktop.Effects.Teleport;
-using Vision.Desktop.Segmentation;
+using Vision.Desktop.Core.Backgrounds;
+using Vision.Desktop.Core.Effects.Teleport;
+using Vision.Desktop.Core.Segmentation;
 
-namespace Vision.Desktop.Video;
+namespace Vision.Desktop.Core.Video;
 
-public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment concealment) : IDisposable
+public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
 {
     private const int W = OutputFormat.Width;
     private const int H = OutputFormat.Height;
 
-    private readonly CloakShimmer _shimmer = new();
     private readonly Mat _small = new();
     private readonly Mat _weightsSmall = new();
     private readonly Mat _weights = new();
     private readonly Mat _inverse = new();
     private readonly Mat _blended = new();
-    private readonly Mat _concealed = new();
+    private readonly Mat _blurSmall = new();
+    private readonly Mat _blurred = new();
     private readonly byte[] _smallBytes = new byte[BackgroundMatter.Width * BackgroundMatter.Height * 3];
     private IBackgroundSource? _background;
-    private bool _concealing;
+    private volatile int _blurStrength;
 
     public string Provider => matter.Provider;
 
     public double MattingMs => matter.LastMs;
 
-    public bool ShowShimmer { get; set; }
+    public int BlurStrength
+    {
+        get => _blurStrength;
+        set => _blurStrength = Math.Clamp(value, 0, 100);
+    }
 
     public IBackgroundSource? ReplaceBackground(IBackgroundSource? background) =>
         Interlocked.Exchange(ref _background, background);
@@ -37,34 +40,23 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
     public void Apply(byte[] frame, TeleportEffect teleport)
     {
         var source = _background;
-        var backgroundFrame = source?.CurrentFrame;
-        if (source is not null && backgroundFrame is null) return;
-
-        bool withoutBackground = source is null;
-        var effect = teleport.Advance();
-
-        if (!withoutBackground)
-            EndConcealment();
-
-        using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
-
-        if (withoutBackground && !effect.IsActive)
+        if (source is null)
         {
-            if (!concealment.LearnsWhileVisible)
-            {
-                EndConcealment();
-                return;
-            }
-
-            _concealing = true;
-            ComputePersonMask(person);
-            concealment.Observe(person, _weights);
+            if (_blurStrength > 0)
+                ApplyBlur(frame, _blurStrength);
             return;
         }
 
-        if (!withoutBackground && effect.IsHidden)
+        var backgroundFrame = source.CurrentFrame;
+        if (backgroundFrame is null) return;
+
+        var effect = teleport.Advance();
+
+        using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
+        using var background = Mat.FromPixelData(H, W, MatType.CV_8UC3, backgroundFrame);
+
+        if (effect.IsHidden)
         {
-            using var background = Mat.FromPixelData(H, W, MatType.CV_8UC3, backgroundFrame!);
             background.CopyTo(person);
             teleport.Overlay(person, effect);
             return;
@@ -72,37 +64,30 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
 
         ComputePersonMask(person);
 
-        using var background2 = withoutBackground ? null : Mat.FromPixelData(H, W, MatType.CV_8UC3, backgroundFrame!);
-        Mat scene;
-        if (withoutBackground)
-        {
-            _concealing = true;
-            concealment.Render(person, _weights, _concealed, effect.IsHidden);
-            if (effect.IsHidden && ShowShimmer)
-                _shimmer.Apply(_concealed, _weights);
-            scene = _concealed;
-        }
-        else
-        {
-            scene = background2!;
-        }
-
-        if (effect.IsHidden)
-        {
-            scene.CopyTo(person);
-            teleport.Overlay(person, effect);
-            return;
-        }
-
         if (effect.IsActive)
             teleport.Transform(person, _weights, effect);
 
         _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
-        Cv2.BlendLinear(person, scene, _weights, _inverse, _blended);
+        Cv2.BlendLinear(person, background, _weights, _inverse, _blended);
         _blended.CopyTo(person);
 
         if (effect.IsActive)
             teleport.Overlay(person, effect);
+    }
+
+    private void ApplyBlur(byte[] frame, int strength)
+    {
+        using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
+        ComputePersonMask(person);
+
+        Cv2.Resize(person, _blurSmall, new Size(W / 4, H / 4), 0, 0, InterpolationFlags.Area);
+        double sigma = 1 + strength * 0.12;
+        Cv2.GaussianBlur(_blurSmall, _blurSmall, new Size(0, 0), sigma);
+        Cv2.Resize(_blurSmall, _blurred, new Size(W, H), 0, 0, InterpolationFlags.Linear);
+
+        _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
+        Cv2.BlendLinear(person, _blurred, _weights, _inverse, _blended);
+        _blended.CopyTo(person);
     }
 
     private void ComputePersonMask(Mat person)
@@ -116,25 +101,16 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
         Cv2.Resize(_weightsSmall, _weights, new Size(W, H), 0, 0, InterpolationFlags.Linear);
     }
 
-    private void EndConcealment()
-    {
-        if (!_concealing) return;
-        _concealing = false;
-        concealment.Reset();
-        matter.ResetState();
-    }
-
     public void Dispose()
     {
         ReplaceBackground(null)?.Dispose();
         matter.Dispose();
-        concealment.Dispose();
-        _shimmer.Dispose();
         _small.Dispose();
         _weightsSmall.Dispose();
         _weights.Dispose();
         _inverse.Dispose();
         _blended.Dispose();
-        _concealed.Dispose();
+        _blurSmall.Dispose();
+        _blurred.Dispose();
     }
 }

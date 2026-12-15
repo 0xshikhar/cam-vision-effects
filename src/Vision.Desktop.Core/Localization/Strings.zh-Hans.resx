@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>帮助</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>设置</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>背景</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>传送</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>特效</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>向左旋转</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>向右旋转</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>镜像</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>张开手掌 (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>竖起大拇指 (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>无法加载手势识别：{0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – 保持手势约半秒即可传送（在特效面板中开启）</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>画面</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>画面校正</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>自动校正</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>亮度</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>对比度</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>白平衡（冷 – 暖）</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>取景</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>自动取景</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>取景框会跟随你。首次开启会加载模型（几秒钟）。</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>缩放</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>水平位置</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>垂直位置</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>无法启动自动取景：{0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>画面处理失败：{0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>模糊</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>模糊强度</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>背景模糊已开启（{0}）</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>显示 Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>托盘和快捷键</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>最小化到系统托盘</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>全局传送快捷键（{0}）</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>无法设置快捷键 {0}，其他应用正在使用。</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision 新版本</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – 在任意应用中传送</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision 已更新到 {0} 版本。</value></data>
 </root>

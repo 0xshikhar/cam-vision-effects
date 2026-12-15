@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Nápověda</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Nastavení</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Pozadí</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Speciální efekty</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Otočit doleva</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Otočit doprava</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Zrcadlit</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spouštět se systémem</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu, Discordu nebo OBS vyberte virtuální kameru „Vision“ (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Zkontrolujte, že je uživatel ve skupině video a kameru nepoužívá jiná aplikace.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Spustit gestem ruky (podržte ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Gesto míru (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otevřená dlaň (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Palec nahoru (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Nepodařilo se načíst rozpoznávání gest: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – podržte gesto ruky asi půl sekundy a teleportujete se (zapněte v panelu Speciální efekty)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Úprava obrazu</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Automatická úprava</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Jas</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Vyvážení bílé (studená – teplá)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Výřez</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Automatický výřez</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Výřez vás sleduje. První spuštění načte model (několik sekund).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Přiblížení</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Vodorovná poloha</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Svislá poloha</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Obnovit výchozí</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Automatický výřez se nepodařilo spustit: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Zpracování obrazu selhalo: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Rozmazání</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Síla rozmazání</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Rozmazání pozadí zapnuto ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Zobrazit Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Oznamovací oblast a zkratky</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Minimalizovat do oznamovací oblasti</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Globální zkratka teleportu ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Zkratku {0} se nepodařilo nastavit – používá ji jiná aplikace.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Nová verze Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport z libovolné aplikace</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision byl aktualizován na verzi {0}.</value></data>
 </root>

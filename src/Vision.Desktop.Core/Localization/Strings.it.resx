@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Guida</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Impostazioni</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Sfondo</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teletrasporto</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Effetti speciali</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Ruota a sinistra</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Ruota a destra</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Specchia</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Avvia con il sistema</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>In Teams, Zoom, Discord o OBS, scegli la telecamera virtuale “Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Nessuna immagine? Verifica che il tuo utente sia nel gruppo video e che un’altra app non stia usando la telecamera.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Attiva con gesto della mano (tieni ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Segno di pace (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palmo aperto (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Pollice in su (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Impossibile caricare il rilevamento dei gesti: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – tieni un gesto della mano per circa mezzo secondo per teletrasportarti (attivalo nel pannello Effetti speciali)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Immagine</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Correzione immagine</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Correzione automatica</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Luminosità</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Contrasto</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Bilanciamento del bianco (freddo – caldo)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Inquadratura</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Inquadratura automatica</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>L'inquadratura ti segue. Il primo avvio carica il modello (qualche secondo).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Posizione orizzontale</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Posizione verticale</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Ripristina</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Impossibile avviare l'inquadratura automatica: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Elaborazione dell'immagine non riuscita: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Sfocatura</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Intensità della sfocatura</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Sfocatura dello sfondo attiva ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Mostra Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Esci</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Area di notifica e scorciatoie</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Riduci nell'area di notifica</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Scorciatoia globale per il teletrasporto ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Impossibile impostare la scorciatoia {0}: è usata da un'altra app.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Nuova versione di Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teletrasporto da qualsiasi app</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision è stato aggiornato alla versione {0}.</value></data>
 </root>

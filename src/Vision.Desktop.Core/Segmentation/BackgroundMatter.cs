@@ -3,7 +3,7 @@
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 
-namespace Vision.Desktop.Segmentation;
+namespace Vision.Desktop.Core.Segmentation;
 
 public sealed class BackgroundMatter : IDisposable
 {
@@ -17,7 +17,6 @@ public sealed class BackgroundMatter : IDisposable
     private readonly DenseTensor<float> _ratio = new(new[] { DownsampleRatio }, new[] { 1 });
     private DenseTensor<float> _r1 = EmptyState(), _r2 = EmptyState(), _r3 = EmptyState(), _r4 = EmptyState();
 
-    public void ResetState() => _r1 = _r2 = _r3 = _r4 = EmptyState();
 
     public BackgroundMatter(string modelPath, bool useGpu = true)
     {

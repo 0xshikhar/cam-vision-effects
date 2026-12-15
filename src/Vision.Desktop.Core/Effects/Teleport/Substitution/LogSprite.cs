@@ -1,6 +1,6 @@
 using OpenCvSharp;
 
-namespace Vision.Desktop.Effects.Teleport.Substitution;
+namespace Vision.Desktop.Core.Effects.Teleport.Substitution;
 
 public sealed class LogSprite : IDisposable
 {

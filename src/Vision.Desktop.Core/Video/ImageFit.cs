@@ -1,6 +1,6 @@
 ﻿using OpenCvSharp;
 
-namespace Vision.Desktop.Video;
+namespace Vision.Desktop.Core.Video;
 
 public static class ImageFit
 {

@@ -1,8 +1,8 @@
 using OpenCvSharp;
 
-using Vision.Desktop.Diagnostics;
-using Vision.Desktop.Localization;
-using Vision.Desktop.Video;
+using Vision.Desktop.Core.Diagnostics;
+using Vision.Desktop.Core.Localization;
+using Vision.Desktop.Core.Video;
 
 namespace Vision.Desktop.Core.Tests;
 

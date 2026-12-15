@@ -1,4 +1,4 @@
-using Vision.Desktop.VirtualCam;
+using Vision.Desktop.Core.VirtualCam;
 
 namespace Vision.Desktop.Core.Tests;
 
@@ -38,9 +38,9 @@ public class Bgr24ToYuyvTests
     }
 
     [Theory]
-    [InlineData(0, 0, 255, 80, 90, 238)] // red BGR
-    [InlineData(0, 255, 0, 143, 54, 34)] // green
-    [InlineData(255, 0, 0, 40, 238, 110)] // blue
+    [InlineData(0, 0, 255, 80, 90, 238)]
+    [InlineData(0, 255, 0, 143, 54, 34)]
+    [InlineData(255, 0, 0, 40, 238, 110)]
     public void PrimaryColors_ConvertNearExpectedValues(byte b, byte g, byte r, int y, int u, int v)
     {
         var actual = ConvertSolid(2, 1, b, g, r);
@@ -54,8 +54,8 @@ public class Bgr24ToYuyvTests
     {
         var bgr = new byte[]
         {
-            0, 0, 0,          // black
-            255, 255, 255,    // white
+            0, 0, 0,
+            255, 255, 255,
         };
         var yuyv = new byte[4];
 

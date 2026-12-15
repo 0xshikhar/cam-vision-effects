@@ -1,6 +1,6 @@
 using OpenCvSharp;
 
-namespace Vision.Desktop.Effects.Teleport;
+namespace Vision.Desktop.Core.Effects.Teleport;
 
 public sealed class Glow : IDisposable
 {

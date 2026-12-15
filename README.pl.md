@@ -2,9 +2,9 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, z własnym tłem i 13 efektami teleportacji.
+Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows lub Linuksem (Linux eksperymentalnie), z własnym tłem i 13 efektami teleportacji.
 
-Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam”) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
+Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
 ## Funkcje
 
@@ -14,6 +14,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow. Aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML) albo na procesorze.
 - **Teleportacja** - znikanie i pojawianie się z jednym z 13 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **11 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski, włoski, czeski, turecki, japoński i chiński uproszczony; zmiana bez restartu.
 
@@ -39,14 +40,15 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 
 | | Minimum |
 |---|---|
-| Komputer | Windows 10 lub 11, 64-bit |
+| Komputer (Windows) | Windows 10 lub 11, 64-bit |
+| Komputer (Linux, eksperymentalnie) | Linux x64 (X11 albo Wayland przez XWayland), moduł jądra `v4l2loopback` |
 | Telefon | Android 6.0 lub nowszy, z aparatem |
 | Sieć | telefon i komputer w tej samej sieci lokalnej (Wi-Fi lub kabel + Wi-Fi) |
 | Własne tło | zalecana karta graficzna z obsługą DirectX 12 |
 
 ## Instalacja
 
-### Komputer
+### Komputer (Windows)
 
 1. Pobierz `Vision-Setup-<wersja>.exe` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases).
 2. Uruchom instalator. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany certyfikatem - wybierz **Więcej informacji → Uruchom mimo to**.
@@ -60,6 +62,19 @@ Przed uruchomieniem każdy pobrany instalator jest sprawdzany pod kątem rozmiar
 
 Wersje 2.1.0 i starsze nie zaktualizują się same - raz zainstaluj najnowszą wersję ręcznie.
 
+### Komputer (Linux, eksperymentalnie)
+
+1. Pobierz `Vision-<wersja>-x86_64.AppImage` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases).
+2. Nadaj plikowi prawo uruchamiania i raz skonfiguruj kamerę wirtualną oraz zaporę (system poprosi o hasło):
+   ```bash
+   chmod +x Vision-<wersja>-x86_64.AppImage
+   ./Vision-<wersja>-x86_64.AppImage --setup-camera
+   ./Vision-<wersja>-x86_64.AppImage --setup-firewall
+   ```
+3. Uruchom Vision, klikając dwukrotnie plik, albo poleceniem `./Vision-<wersja>-x86_64.AppImage`.
+
+AppImage zawiera .NET i wszystkie biblioteki, więc nie trzeba niczego doinstalowywać. „Uruchamianie z systemem” działa także z AppImage – trzymaj plik w jednym miejscu (np. `~/Applications`). Automatyczne aktualizacje działają tylko na Windows - na Linuksie nowe wersje pobierasz z zakładki Releases. Szczegóły (budowanie ze źródeł, kamera wirtualna, rozwiązywanie problemów) są w [angielskim README](README.md#linux-port-experimental).
+
 ### Telefon
 
 1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
@@ -70,13 +85,13 @@ Wersje 2.1.0 i starsze nie zaktualizują się same - raz zainstaluj najnowszą w
 1. Uruchom **Vision** na komputerze.
 2. Wybierz źródło obrazu na górnym pasku: **Telefon (Wi-Fi)** albo jedną z kamer komputera.
 3. Dla telefonu: uruchom **Vision** na telefonie i dotknij **Połącz z komputerem**. Przy pierwszym połączeniu zezwól na dostęp do aparatu.
-4. W Teams, Zoomie, Discordzie lub innej aplikacji wybierz kamerę **DirectShow Softcam**.
+4. W Teams, Zoomie, Discordzie lub innej aplikacji wybierz kamerę **DirectShow Softcam** (Windows) albo **Vision** (Linux).
 
 Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds`.
-- **Teleportacja** pozwala wybrać efekt (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z Windows, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy w użyciu.
 
@@ -131,7 +146,7 @@ regsvr32 third_party\softcam\softcam.dll
 ### Budowanie wydania
 
 ```powershell
-dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
+dotnet publish src/Vision.Desktop.Windows -c Release -r win-x64 --self-contained true -o artifacts/pc
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=<wersja> installer\vision.iss
 ```
 
@@ -139,12 +154,20 @@ Instalator trafia do `artifacts/Vision-Setup-<wersja>.exe`. Wersja aplikacji na 
 
 Żeby automatyczne aktualizacje znalazły nową wersję, wydanie na GitHubie musi zawierać plik o nazwie dokładnie `Vision-Setup-<wersja>.exe` i nie może być oznaczone jako pre-release.
 
+AppImage na Linuksa (na Linuksie albo w WSL, z .NET 10 SDK i `curl`):
+
+```bash
+bash scripts/linux/build-appimage.sh <wersja>
+```
+
+Plik trafia do `artifacts/Vision-<wersja>-x86_64.AppImage`. Za pierwszym razem skrypt pobiera `appimagetool`.
+
 ### Struktura repozytorium
 
 ```
 src/
   Vision.Protocol/   protokół wspólny dla telefonu i komputera (klatki, wykrywanie, porty)
-  Vision.Desktop/    aplikacja Windows (WPF, MVVM): telefon i kamery komputera, kamera wirtualna, tła, efekty
+  Vision.Desktop.Windows/ aplikacja Windows (WPF, MVVM): telefon i kamery komputera, kamera wirtualna, tła, efekty
   Vision.Mobile/     aplikacja Android (.NET MAUI, CameraX): przechwytywanie i wysyłanie obrazu
 tests/               testy jednostkowe
 tools/               narzędzia deweloperskie (np. Vision.TestSender: wysyła obraz testowy bez telefonu)

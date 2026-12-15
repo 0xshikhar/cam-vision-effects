@@ -5,7 +5,7 @@ using System.Text;
 
 using Vision.Protocol;
 
-namespace Vision.Desktop.Networking;
+namespace Vision.Desktop.Core.Networking;
 
 public sealed class DiscoveryResponder(int framesPort) : IDisposable
 {

@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>ヘルプ</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>設定</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>背景</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>テレポート</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>特殊効果</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>左に回転</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>右に回転</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>左右反転</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>システムとともに起動</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord、OBS で「Vision」仮想カメラ（v4l2loopback）を選択してください。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、ユーザーが video グループに属し、他のアプリがカメラを使用していないか確認してください。</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>ハンドジェスチャーで発動（約0.5秒保持）</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>ピースサイン (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>開いた手のひら (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>サムズアップ (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>ジェスチャー認識を読み込めませんでした: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – 手のジェスチャーを約0.5秒保持するとテレポートします（特殊効果 パネルで有効化）</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>映像</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>映像補正</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>自動補正</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>明るさ</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>コントラスト</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>ホワイトバランス (寒色 – 暖色)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>フレーミング</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>自動フレーミング</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>フレームがあなたを追従します。初回はモデルの読み込みに数秒かかります。</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>ズーム</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>水平位置</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>垂直位置</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>自動フレーミングを開始できませんでした: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>映像処理に失敗しました: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>ぼかし</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>ぼかしの強さ</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>背景ぼかし オン ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Vision を表示</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>通知領域とショートカット</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>通知領域に最小化</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>グローバル テレポート ショートカット ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>ショートカット {0} を設定できませんでした。別のアプリが使用しています。</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision の新しいバージョン</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – どのアプリからでもテレポート</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision はバージョン {0} に更新されました。</value></data>
 </root>

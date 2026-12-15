@@ -1,8 +1,11 @@
-namespace Vision.Desktop.Services;
+using Vision.Desktop.Core.Services;
+
+namespace Vision.Desktop.Linux.Services;
 
 public static class StartupService
 {
-    private static string Executable => Environment.ProcessPath ?? "vision";
+    private static string Executable =>
+        Environment.GetEnvironmentVariable("APPIMAGE") ?? Environment.ProcessPath ?? "vision";
 
     public static bool IsEnabled => LinuxAutostart.IsEnabled(Executable);
 

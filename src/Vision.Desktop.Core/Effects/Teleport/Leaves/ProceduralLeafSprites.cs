@@ -1,6 +1,6 @@
 using OpenCvSharp;
 
-namespace Vision.Desktop.Effects.Teleport.Leaves;
+namespace Vision.Desktop.Core.Effects.Teleport.Leaves;
 
 public sealed class ProceduralLeafSprites : IDisposable
 {

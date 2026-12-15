@@ -1,7 +1,7 @@
 using System.IO;
 using System.Text;
 
-namespace Vision.Desktop.Services;
+namespace Vision.Desktop.Core.Services;
 
 public static class LinuxAutostart
 {

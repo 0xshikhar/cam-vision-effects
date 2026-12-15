@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace Vision.Desktop.Localization;
+namespace Vision.Desktop.Core.Localization;
 
 public sealed class LocSource : INotifyPropertyChanged
 {
@@ -16,7 +16,6 @@ public sealed class LocSource : INotifyPropertyChanged
 
     internal void Refresh()
     {
-        // WPF nasłuchuje "Item[]", Avalonia reflection indexer nasłuchuje "Item".
         PropertyChanged?.Invoke(this, AllItems);
         PropertyChanged?.Invoke(this, Indexer);
         PropertyChanged?.Invoke(this, AllProperties);

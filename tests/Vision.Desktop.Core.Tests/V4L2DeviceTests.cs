@@ -1,4 +1,4 @@
-﻿using Vision.Desktop.VirtualCam;
+﻿using Vision.Desktop.Core.VirtualCam;
 
 namespace Vision.Desktop.Core.Tests;
 

@@ -1,7 +1,7 @@
-﻿using Vision.Desktop.Effects.Teleport.Crows;
-using Vision.Desktop.Effects.Teleport.Styles;
+﻿using Vision.Desktop.Core.Effects.Teleport.Crows;
+using Vision.Desktop.Core.Effects.Teleport.Styles;
 
-namespace Vision.Desktop.Effects.Teleport;
+namespace Vision.Desktop.Core.Effects.Teleport;
 
 public static class TeleportStyleCatalog
 {

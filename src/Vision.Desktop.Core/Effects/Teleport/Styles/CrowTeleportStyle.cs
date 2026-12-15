@@ -1,10 +1,10 @@
 ﻿using OpenCvSharp;
 
-using Vision.Desktop.Effects.Teleport.Crows;
-using Vision.Desktop.Video;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Effects.Teleport.Crows;
+using Vision.Desktop.Core.Video;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Effects.Teleport.Styles;
+namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 
 public sealed class CrowTeleportStyle(ICrowSprites sprites) : ITeleportStyle
 {

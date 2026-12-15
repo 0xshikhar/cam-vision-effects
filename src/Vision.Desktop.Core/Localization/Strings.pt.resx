@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Ajuda</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Configurações</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Fundo</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teletransporte</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Efeitos especiais</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Girar para a esquerda</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Girar para a direita</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Espelhar</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Iniciar com o sistema</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>No Teams, Zoom, Discord ou OBS, escolha a câmera virtual “Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Sem imagem? Verifique se seu usuário está no grupo video e se outro aplicativo não está usando a câmera.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Ativar com gesto da mão (segure ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Sinal de paz (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palma aberta (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Joinha (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Não foi possível carregar a detecção de gestos: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – mantenha um gesto com a mão por cerca de meio segundo para se teletransportar (ative no painel Efeitos especiais)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Imagem</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Correção de imagem</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Correção automática</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Brilho</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Contraste</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Balanço de branco (frio – quente)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Enquadramento</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Enquadramento automático</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>O enquadramento segue você. A primeira ativação carrega o modelo (alguns segundos).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Posição horizontal</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Posição vertical</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Redefinir</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Não foi possível iniciar o enquadramento automático: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Falha no processamento da imagem: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Desfoque</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Intensidade do desfoque</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Desfoque de fundo ativado ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Mostrar Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Bandeja e atalhos</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Minimizar para a bandeja do sistema</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Atalho global de teletransporte ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Não foi possível definir o atalho {0} – outro aplicativo o está usando.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Nova versão do Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teletransporte de qualquer aplicativo</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>O Vision foi atualizado para a versão {0}.</value></data>
 </root>

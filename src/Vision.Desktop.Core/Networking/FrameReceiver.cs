@@ -6,9 +6,9 @@ using System.Net.Sockets;
 using System.Text;
 
 using Vision.Protocol.Frames;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Networking;
+namespace Vision.Desktop.Core.Networking;
 
 public sealed class FrameReceiver(int port) : IDisposable
 {

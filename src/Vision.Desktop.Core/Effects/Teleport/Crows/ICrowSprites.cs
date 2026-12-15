@@ -1,6 +1,6 @@
 using OpenCvSharp;
 
-namespace Vision.Desktop.Effects.Teleport.Crows;
+namespace Vision.Desktop.Core.Effects.Teleport.Crows;
 
 public sealed class CrowSprite(Mat color, Mat alpha) : IDisposable
 {

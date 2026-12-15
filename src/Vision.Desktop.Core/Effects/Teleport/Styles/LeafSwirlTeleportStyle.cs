@@ -1,9 +1,9 @@
 ﻿using OpenCvSharp;
 
-using Vision.Desktop.Effects.Teleport.Leaves;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Effects.Teleport.Leaves;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Effects.Teleport.Styles;
+namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 
 public sealed class LeafSwirlTeleportStyle : ITeleportStyle
 {

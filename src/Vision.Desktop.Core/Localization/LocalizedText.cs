@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Vision.Desktop.Localization;
+namespace Vision.Desktop.Core.Localization;
 
 public class LocalizedText : ObservableObject
 {

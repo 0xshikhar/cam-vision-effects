@@ -1,9 +1,10 @@
 using Avalonia;
 using Avalonia.Media;
 
-using Vision.Desktop;
-using Vision.Desktop.Diagnostics;
-using Vision.Desktop.Video;
+using Vision.Desktop.Core;
+using Vision.Desktop.Linux;
+using Vision.Desktop.Core.Diagnostics;
+using Vision.Desktop.Core.Video;
 
 if (args.Length > 0 && args[0] is "--headless-verify")
     return await RunHeadlessAsync(args);

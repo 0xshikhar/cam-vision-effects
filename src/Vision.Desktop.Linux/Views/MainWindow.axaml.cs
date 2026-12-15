@@ -1,46 +1,131 @@
-﻿using Avalonia;
+﻿using System.ComponentModel;
+
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
+using Avalonia.Threading;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 
-using Vision.Desktop.Localization;
-using Vision.Desktop.Services;
-using Vision.Desktop.ViewModels;
+using Vision.Desktop.Core.Localization;
+using Vision.Desktop.Linux.Localization;
+using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Linux.Platform;
+using Vision.Desktop.Core.Services;
+using Vision.Desktop.Linux.Services;
+using Vision.Desktop.Core.ViewModels;
 
-namespace Vision.Desktop.Views;
+namespace Vision.Desktop.Linux.Views;
 
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private readonly X11GlobalHotkey _hotkey = new();
+    private TrayIcon? _tray;
 
     public MainWindow()
     {
         InitializeComponent();
 
-        _viewModel = new MainViewModel(new AvaloniaFilePickerService(this));
+        _viewModel = new MainViewModel(new LinuxPlatform(
+            new AvaloniaFilePickerService(this),
+            () => PreviewImage.InvalidateVisual()));
         DataContext = _viewModel;
-        _viewModel.PreviewUpdated += () => PreviewImage.InvalidateVisual();
 
         if (_viewModel.StartMinimized)
             WindowState = WindowState.Minimized;
+
+        CreateTrayIcon();
+        _hotkey.Pressed += () => Dispatcher.UIThread.Post(Teleport);
+        _viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
         Loc.LanguageChanged += UpdateMaximizedState;
 
         PropertyChanged += (_, e) =>
         {
             if (e.Property == WindowStateProperty)
+            {
                 UpdateMaximizedState();
+                if (WindowState == WindowState.Minimized && _viewModel.MinimizeToTray && _tray is not null)
+                    Hide();
+            }
         };
-        Opened += (_, _) => _viewModel.Start();
+        Opened += (_, _) =>
+        {
+            UpdateHotkey();
+            _viewModel.Start();
+        };
         Closed += (_, _) =>
         {
             Loc.LanguageChanged -= UpdateMaximizedState;
+            Loc.LanguageChanged -= BuildTrayMenu;
+            _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            _hotkey.Dispose();
+            if (Application.Current is { } app)
+                TrayIcon.SetIcons(app, new TrayIcons());
+            _tray?.Dispose();
             _viewModel.Dispose();
         };
         KeyDown += OnKeyDown;
         UpdateMaximizedState();
+    }
+
+    private void CreateTrayIcon()
+    {
+        if (Application.Current is not { } app) return;
+
+        _tray = new TrayIcon
+        {
+            Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://Vision/Assets/appicon.png"))),
+            ToolTipText = "Vision",
+            IsVisible = true,
+        };
+        _tray.Clicked += (_, _) => ShowFromTray();
+        BuildTrayMenu();
+        Loc.LanguageChanged += BuildTrayMenu;
+        TrayIcon.SetIcons(app, new TrayIcons { _tray });
+    }
+
+    private void BuildTrayMenu()
+    {
+        if (_tray is null) return;
+
+        var show = new NativeMenuItem(Loc.T("Tray.Show"));
+        show.Click += (_, _) => ShowFromTray();
+        var teleport = new NativeMenuItem(Loc.T("Ui.TeleportButton"));
+        teleport.Click += (_, _) => Teleport();
+        var exit = new NativeMenuItem(Loc.T("Tray.Exit"));
+        exit.Click += (_, _) => Close();
+
+        _tray.Menu = new NativeMenu { Items = { show, teleport, new NativeMenuItemSeparator(), exit } };
+    }
+
+    private void ShowFromTray()
+    {
+        Show();
+        if (WindowState == WindowState.Minimized)
+            WindowState = WindowState.Normal;
+        Activate();
+    }
+
+    private void Teleport()
+    {
+        if (_viewModel.TeleportCommand.CanExecute(null))
+            _viewModel.TeleportCommand.Execute(null);
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.GlobalTeleportHotkey))
+            UpdateHotkey();
+    }
+
+    private void UpdateHotkey()
+    {
+        if (!_hotkey.TrySetEnabled(_viewModel.GlobalTeleportHotkey))
+            _viewModel.ReportHotkeyFailed();
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

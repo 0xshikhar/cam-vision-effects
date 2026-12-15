@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Resources;
 
-namespace Vision.Desktop.Localization;
+namespace Vision.Desktop.Core.Localization;
 
 public sealed record LanguageInfo(string Code, string NativeName);
 
@@ -26,7 +26,7 @@ public static class Loc
         new(Chinese, "简体中文"),
     ];
 
-    private static readonly ResourceManager Resources = new("Vision.Desktop.Localization.Strings", typeof(Loc).Assembly);
+    private static readonly ResourceManager Resources = new("Vision.Desktop.Core.Localization.Strings", typeof(Loc).Assembly);
     private static readonly CultureInfo SystemCulture = CultureInfo.CurrentUICulture;
 
     public static CultureInfo Culture { get; private set; } = CultureInfo.CurrentUICulture;

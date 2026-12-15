@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.IO;
 
-namespace Vision.Desktop.Sources;
+namespace Vision.Desktop.Core.Sources;
 
 public static class LinuxCameraEnumerator
 {
@@ -21,7 +21,6 @@ public static class LinuxCameraEnumerator
         {
             if (IsVirtualDevice(name)) continue;
 
-            // Kamery UVC często mają dodatkowy węzeł metadanych (index > 0) – bierzemy tylko główny.
             var indexFile = Path.Combine(directory, "index");
             if (File.Exists(indexFile))
             {

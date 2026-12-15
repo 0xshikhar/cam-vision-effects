@@ -4,24 +4,21 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-using Vision.Desktop.Backgrounds;
-using Vision.Desktop.Effects.Concealment;
-using Vision.Desktop.Segmentation;
-using Vision.Desktop.Services;
-using Vision.Desktop.Settings;
-using Vision.Desktop.Video;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Backgrounds;
+using Vision.Desktop.Core.Segmentation;
+using Vision.Desktop.Core.Services;
+using Vision.Desktop.Core.Settings;
+using Vision.Desktop.Core.Video;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.ViewModels;
+namespace Vision.Desktop.Core.ViewModels;
 
 public sealed partial class BackgroundsViewModel(
     FramePipeline pipeline, AppSettings settings, IFilePickerService filePicker) : ObservableObject, IDisposable
 {
-    // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
-    // private const int CaptureCountdownSeconds = 3;
+    private const string BlurKey = "blur";
 
     private readonly SemaphoreSlim _applyLock = new(1, 1);
-    // private CleanPlateConcealment? _cleanPlate;
     private BackgroundCompositor? _compositor;
     private bool _suppressApply;
 
@@ -34,20 +31,42 @@ public sealed partial class BackgroundsViewModel(
         get;
         set
         {
-            if (SetProperty(ref field, value) && !_suppressApply)
+            if (!SetProperty(ref field, value)) return;
+
+            OnPropertyChanged(nameof(IsBlurSelected));
+            if (!_suppressApply)
                 _ = ApplyAsync(value ?? BackgroundItem.None);
         }
     }
 
-    public bool IsActive => _compositor is not null && SelectedItem is { IsNone: false };
+    public bool IsActive => _compositor is not null && SelectedItem is { IsImage: true };
+
+    public bool IsBlurSelected => SelectedItem is { IsBlur: true };
+
+    public int BlurStrength
+    {
+        get => settings.BlurStrength;
+        set
+        {
+            value = Math.Clamp(value, 1, 100);
+            if (settings.BlurStrength == value) return;
+            settings.BlurStrength = value;
+            settings.Save();
+            if (_compositor is not null && IsBlurSelected)
+                _compositor.BlurStrength = value;
+            OnPropertyChanged();
+        }
+    }
 
     public void Load()
     {
         foreach (var item in BackgroundLibrary.Load())
             Items.Add(item);
 
-        var last = Items.FirstOrDefault(i =>
-            string.Equals(i.FilePath, settings.LastBackground, StringComparison.OrdinalIgnoreCase));
+        var last = settings.LastBackground == BlurKey
+            ? BackgroundItem.Blur
+            : Items.FirstOrDefault(i => i.IsImage &&
+                string.Equals(i.FilePath, settings.LastBackground, StringComparison.OrdinalIgnoreCase));
 
         if (last is { IsNone: false })
             SelectedItem = last;
@@ -86,8 +105,6 @@ public sealed partial class BackgroundsViewModel(
         {
             if (item.IsNone)
             {
-                // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
-                // Wcześniej kompozytor zostawał w potoku bez tła, żeby teleport działał jako niewidzialność.
                 pipeline.SetBackgroundCompositor(null);
                 _compositor?.ReplaceBackground(null)?.Dispose();
                 Save(null);
@@ -97,11 +114,23 @@ public sealed partial class BackgroundsViewModel(
 
             await EnsureCompositorAsync();
 
+            if (item.IsBlur)
+            {
+                _compositor!.ReplaceBackground(null)?.Dispose();
+                _compositor.BlurStrength = settings.BlurStrength;
+                pipeline.Teleport.Reset();
+                pipeline.SetBackgroundCompositor(_compositor);
+                Save(BlurKey);
+                StatusChanged?.Invoke(Loc.T("Backgrounds.BlurActive", _compositor.Provider));
+                return;
+            }
+
             IBackgroundSource source = await Task.Run<IBackgroundSource>(() => item.IsVideo
                 ? new VideoBackground(item.FilePath!)
                 : new StaticBackground(item.FilePath!));
 
-            _compositor!.ReplaceBackground(source)?.Dispose();
+            _compositor!.BlurStrength = 0;
+            _compositor.ReplaceBackground(source)?.Dispose();
             pipeline.SetBackgroundCompositor(_compositor);
 
             Save(item.FilePath);
@@ -158,54 +187,14 @@ public sealed partial class BackgroundsViewModel(
         _compositor?.Dispose();
         _applyLock.Dispose();
     }
+
     private async Task EnsureCompositorAsync()
     {
         if (_compositor is not null) return;
 
         StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
         var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu));
-        // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
-        // _cleanPlate = new CleanPlateConcealment();
-        // _cleanPlate.Captured += () => StatusChanged?.Invoke("Tło zapamiętane – wróć do kadru i naciśnij T");
-        // _compositor = new BackgroundCompositor(matter, _cleanPlate);
-        _compositor = new BackgroundCompositor(matter, new InpaintConcealment());
+        _compositor = new BackgroundCompositor(matter);
         StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
     }
-    // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
-    // [RelayCommand]
-    // private async Task CaptureBackgroundAsync()
-    // {
-    //     if (!await EnsureTeleportReadyAsync()) return;
-
-    //     for (int i = CaptureCountdownSeconds; i > 0; i--)
-    //     {
-    //         StatusChanged?.Invoke($"Wyjdź z kadru – zapamiętuję tło za {i} s...");
-    //         await Task.Delay(TimeSpan.FromSeconds(1));
-    //     }
-
-    //     _cleanPlate!.RequestCapture();
-    // }
-
-    // public bool HasCleanPlate => _cleanPlate?.HasPhoto == true;
-
-    // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
-    // public async Task<bool> EnsureTeleportReadyAsync()
-    // {
-    //     await _applyLock.WaitAsync();
-    //     try
-    //     {
-    //         await EnsureCompositorAsync();
-    //         pipeline.SetBackgroundCompositor(_compositor);
-    //         return true;
-    //     }
-    //     catch (Exception ex)
-    //     {
-    //         StatusChanged?.Invoke("Nie udało się przygotować teleportacji: " + ex.Message);
-    //         return false;
-    //     }
-    //     finally
-    //     {
-    //         _applyLock.Release();
-    //     }
-    // }
 }

@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Pomoc</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Ustawienia</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Tło</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleportacja</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Efekty specjalne</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Obróć w lewo</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Obróć w prawo</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Odbij lustrzanie</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Uruchamiaj razem z systemem</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Brak obrazu? Sprawdź, czy użytkownik należy do grupy video i czy kamera nie jest używana przez inną aplikację.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Wyzwól gestem dłoni (przytrzymaj ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Znak pokoju (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otwarta dłoń (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Kciuk w górę (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Nie udało się wczytać rozpoznawania gestów: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – przytrzymaj gest dłoni przez około pół sekundy, żeby się teleportować (włącz w panelu Efekty specjalne)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Korekta obrazu</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Automatyczna korekta</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Jasność</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Balans bieli (zimny – ciepły)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Kadr</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Automatyczne kadrowanie</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Kadr podąża za Tobą. Pierwsze włączenie wczytuje model (kilka sekund).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Powiększenie</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Położenie w poziomie</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Położenie w pionie</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Przywróć domyślne</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Nie udało się uruchomić automatycznego kadrowania: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Błąd przetwarzania obrazu: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Rozmycie</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Siła rozmycia</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Rozmycie tła włączone ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Pokaż Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Zakończ</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Zasobnik i skróty</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Minimalizuj do zasobnika systemowego</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Globalny skrót teleportacji ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Nie udało się ustawić skrótu {0} – używa go inna aplikacja.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Nowa wersja Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleportacja z dowolnej aplikacji</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision zaktualizowano do wersji {0}.</value></data>
 </root>

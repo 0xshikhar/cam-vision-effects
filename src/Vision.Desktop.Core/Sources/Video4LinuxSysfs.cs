@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.IO;
 
-namespace Vision.Desktop.Sources;
+namespace Vision.Desktop.Core.Sources;
 
 internal static class Video4LinuxSysfs
 {

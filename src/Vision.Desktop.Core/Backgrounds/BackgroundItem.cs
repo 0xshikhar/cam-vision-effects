@@ -1,23 +1,29 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Backgrounds;
+namespace Vision.Desktop.Core.Backgrounds;
 
 public sealed class BackgroundItem : ObservableObject
 {
     public static BackgroundItem None { get; } = new() { Name = string.Empty };
 
+    public static BackgroundItem Blur { get; } = new() { Name = string.Empty, IsBlur = true };
+
     private string _name = string.Empty;
 
     static BackgroundItem()
     {
-        Loc.LanguageChanged += () => None.OnPropertyChanged(nameof(Name));
+        Loc.LanguageChanged += () =>
+        {
+            None.OnPropertyChanged(nameof(Name));
+            Blur.OnPropertyChanged(nameof(Name));
+        };
     }
 
     public required string Name
     {
-        get => IsNone ? Loc.T("Backgrounds.None") : _name;
+        get => IsBlur ? Loc.T("Backgrounds.Blur") : IsNone ? Loc.T("Backgrounds.None") : _name;
         init => _name = value;
     }
 
@@ -25,8 +31,11 @@ public sealed class BackgroundItem : ObservableObject
     public bool IsVideo { get; init; }
     public bool IsUserAdded { get; init; }
 
-    /// <summary>Zakodowany PNG z miniaturą (UI hosta konwertuje go do własnego typu bitmapy).</summary>
     public byte[]? Thumbnail { get; init; }
 
-    public bool IsNone => FilePath is null;
+    public bool IsBlur { get; init; }
+
+    public bool IsNone => FilePath is null && !IsBlur;
+
+    public bool IsImage => FilePath is not null;
 }

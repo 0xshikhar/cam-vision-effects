@@ -1,9 +1,9 @@
 ﻿using System.IO;
 
 using OpenCvSharp;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Backgrounds;
+namespace Vision.Desktop.Core.Backgrounds;
 
 public static class BackgroundLibrary
 {
@@ -20,7 +20,7 @@ public static class BackgroundLibrary
 
     public static List<BackgroundItem> Load()
     {
-        var items = new List<BackgroundItem> { BackgroundItem.None };
+        var items = new List<BackgroundItem> { BackgroundItem.None, BackgroundItem.Blur };
         items.AddRange(FromFolder(AppPaths.BuiltInBackgrounds, userAdded: false));
         items.AddRange(FromFolder(AppPaths.UserBackgrounds, userAdded: true));
         return items;

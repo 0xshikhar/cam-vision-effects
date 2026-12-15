@@ -1,4 +1,4 @@
-using Vision.Desktop.Services;
+using Vision.Desktop.Core.Services;
 
 namespace Vision.Desktop.Core.Tests;
 

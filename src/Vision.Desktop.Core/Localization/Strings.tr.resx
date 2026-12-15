@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Yardım</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Arka plan</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Işınlanma</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Özel efektler</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Sola döndür</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Sağa döndür</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Aynala</value></data>
@@ -137,4 +137,37 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Sistem ile başlat</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Açık avuç içi (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Başparmak yukarı (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>El hareketi algılama yüklenemedi: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – ışınlanmak için bir el hareketini yaklaşık yarım saniye tutun (Özel efektler panelinden açın)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Görüntü</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Görüntü düzeltme</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Otomatik düzeltme</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Parlaklık</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Beyaz dengesi (soğuk – sıcak)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Çerçeve</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Otomatik çerçeveleme</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Çerçeve sizi takip eder. İlk açılışta model yüklenir (birkaç saniye).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Yakınlaştırma</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Yatay konum</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Dikey konum</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Otomatik çerçeveleme başlatılamadı: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Görüntü işleme başarısız: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Bulanıklık</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Bulanıklık gücü</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Arka plan bulanıklığı açık ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Vision'ı göster</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Sistem tepsisi ve kısayollar</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Sistem tepsisine küçült</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Genel ışınlanma kısayolu ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>{0} kısayolu ayarlanamadı – başka bir uygulama kullanıyor.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision'ın yeni sürümü</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – herhangi bir uygulamadan ışınlanma</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision {0} sürümüne güncellendi.</value></data>
 </root>

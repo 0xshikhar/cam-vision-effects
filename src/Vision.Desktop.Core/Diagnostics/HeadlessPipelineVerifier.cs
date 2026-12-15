@@ -4,15 +4,14 @@ using System.Net.Sockets;
 
 using OpenCvSharp;
 
-using Vision.Desktop.Backgrounds;
-using Vision.Desktop.Effects.Concealment;
-using Vision.Desktop.Effects.Teleport;
-using Vision.Desktop.Networking;
-using Vision.Desktop.Segmentation;
-using Vision.Desktop.Video;
+using Vision.Desktop.Core.Backgrounds;
+using Vision.Desktop.Core.Effects.Teleport;
+using Vision.Desktop.Core.Networking;
+using Vision.Desktop.Core.Segmentation;
+using Vision.Desktop.Core.Video;
 using Vision.Protocol.Frames;
 
-namespace Vision.Desktop.Diagnostics;
+namespace Vision.Desktop.Core.Diagnostics;
 
 public sealed record HeadlessVerificationResult(
     byte[] Frame,
@@ -49,7 +48,7 @@ public static class HeadlessPipelineVerifier
         using var receiver = new FrameReceiver(port);
         using var pipeline = new FramePipeline();
         var matter = new BackgroundMatter(modelPath, useGpu);
-        var compositor = new BackgroundCompositor(matter, new InpaintConcealment());
+        var compositor = new BackgroundCompositor(matter);
         var background = new StaticBackground(backgroundPath);
         var backgroundFrame = background.CurrentFrame?.ToArray()
             ?? throw new InvalidOperationException("Background did not produce a frame.");

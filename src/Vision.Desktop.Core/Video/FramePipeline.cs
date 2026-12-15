@@ -7,16 +7,20 @@ using Microsoft.ML.OnnxRuntime;
 
 using OpenCvSharp;
 
-using Vision.Desktop.Effects.Teleport;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Effects.Teleport;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Video;
+namespace Vision.Desktop.Core.Video;
 
 public sealed class FramePipeline : IDisposable
 {
     private readonly Lock _stageLock = new();
     private readonly FrameComposer _composer = new(); 
     public TeleportEffect Teleport { get; } = new(TeleportStyleCatalog.CreateAll());
+
+    public ImageAdjuster Adjuster { get; } = new();
+
+    public FrameCropper Cropper { get; } = new();
     private BackgroundCompositor? _compositor;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private readonly Mat _raw = new();
@@ -25,6 +29,8 @@ public sealed class FramePipeline : IDisposable
     private volatile bool _mirror;
     public double ProcessingMs { get; private set; }
     public double MattingMs => _compositor?.MattingMs ?? 0;
+    public event Action<byte[]>? PreBackgroundFrame;
+
     public event Action<byte[]>? FrameReady;
 
     public event Action<string>? StageFailed;
@@ -93,6 +99,8 @@ public sealed class FramePipeline : IDisposable
 
                 if (compose(rotation, _mirror))
                 {
+                    ApplyImageStages();
+                    PreBackgroundFrame?.Invoke(_output);
                     ApplyBackground();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
                     FrameReady?.Invoke(_output);
@@ -104,6 +112,20 @@ public sealed class FramePipeline : IDisposable
             }
         });
     }
+    private void ApplyImageStages()
+    {
+        try
+        {
+            using var frame = Mat.FromPixelData(OutputFormat.Height, OutputFormat.Width, MatType.CV_8UC3, _output);
+            Cropper.Apply(frame);
+            Adjuster.Apply(frame);
+        }
+        catch (OpenCVException ex)
+        {
+            StageFailed?.Invoke(Loc.T("Pipeline.ImageFailed", ex.Message));
+        }
+    }
+
     private void ApplyBackground()
     {
         lock (_stageLock)
@@ -134,5 +156,7 @@ public sealed class FramePipeline : IDisposable
         _composer.Dispose();
         _raw.Dispose();
         Teleport.Dispose();
+        Cropper.Dispose();
+        Adjuster.Dispose();
     }
 }

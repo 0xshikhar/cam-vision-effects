@@ -20,5 +20,5 @@ uint number = 0;
 while (true)
 {
     await FrameWriter.WriteFrameAsync(stream, number++, jpeg);
-    await Task.Delay(33); // ok. 30 klatek na sekundę
+    await Task.Delay(33);
 }

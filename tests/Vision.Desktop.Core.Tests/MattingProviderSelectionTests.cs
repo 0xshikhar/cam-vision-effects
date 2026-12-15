@@ -1,4 +1,4 @@
-using Vision.Desktop.Segmentation;
+using Vision.Desktop.Core.Segmentation;
 
 namespace Vision.Desktop.Core.Tests;
 

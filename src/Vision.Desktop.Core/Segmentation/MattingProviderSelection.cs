@@ -1,8 +1,7 @@
 using Microsoft.ML.OnnxRuntime;
 
-namespace Vision.Desktop.Segmentation;
+namespace Vision.Desktop.Core.Segmentation;
 
-/// <summary>Wybiera akcelerator RVM; przy braku GPU tworzy sesję na CPU.</summary>
 public static class MattingProviderSelection
 {
     public static (T Session, string Provider) Create<T>(

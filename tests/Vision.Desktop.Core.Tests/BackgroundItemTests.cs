@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-using Vision.Desktop.Backgrounds;
+using Vision.Desktop.Core.Backgrounds;
 
 namespace Vision.Desktop.Core.Tests;
 

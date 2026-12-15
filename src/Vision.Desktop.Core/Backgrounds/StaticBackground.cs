@@ -3,10 +3,10 @@ using System.Runtime.InteropServices;
 
 using OpenCvSharp;
 
-using Vision.Desktop.Video;
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Video;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Backgrounds;
+namespace Vision.Desktop.Core.Backgrounds;
 
 public sealed class StaticBackground : IBackgroundSource
 {

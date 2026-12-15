@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Vision.Desktop.ViewModels"
-        xmlns:loc="using:Vision.Desktop.Localization"
-        x:Class="Vision.Desktop.Views.MainWindow"
+        xmlns:vm="using:Vision.Desktop.Core.ViewModels"
+        xmlns:loc="using:Vision.Desktop.Linux.Localization"
+        x:Class="Vision.Desktop.Linux.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Vision" Width="1100" Height="660"
         MinWidth="860" MinHeight="460"
@@ -20,9 +20,9 @@
                     <RowDefinition Height="46" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Custom title bar -->
                 <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
                         BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,0,1"
                         Padding="14,0,0,0"
@@ -30,8 +30,12 @@
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
                             <Image Source="avares://Vision/Assets/appicon.png" Width="20" Height="20" />
-                            <TextBlock Text="Vision" Foreground="White" FontSize="15" FontWeight="SemiBold"
-                                       VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Vision" Foreground="White" FontSize="15" FontWeight="SemiBold"
+                                           VerticalAlignment="Bottom" />
+                                <TextBlock Text="{Binding VersionNumber}" Foreground="{StaticResource MutedTextBrush}" FontSize="12"
+                                           VerticalAlignment="Bottom" Margin="6,0,0,1" />
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4"
@@ -89,7 +93,6 @@
                     </Grid>
                 </Border>
 
-                <!-- Main content -->
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -97,7 +100,6 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <!-- Left rail -->
                     <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}"
                             BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,1,0" Padding="8,10">
                         <DockPanel>
@@ -122,6 +124,12 @@
                                     <PathIcon Data="{StaticResource IconBackground}" Width="18" Height="18"
                                               Foreground="{Binding $parent[Button].Foreground}" />
                                 </Button>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Image}"
+                                        Classes.active="{Binding IsImagePanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Image">
+                                    <PathIcon Data="{StaticResource IconImage}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
                                 <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Teleport}"
                                         Classes.active="{Binding IsTeleportPanel}"
                                         Command="{Binding TogglePanelCommand}" CommandParameter="Teleport">
@@ -132,7 +140,6 @@
                         </DockPanel>
                     </Border>
 
-                    <!-- Preview -->
                     <Grid Grid.Column="1" Background="Black">
                         <Image x:Name="PreviewImage" Source="{Binding Preview}" Stretch="Uniform" />
 
@@ -173,13 +180,11 @@
                         </Border>
                     </Grid>
 
-                    <!-- Side panel -->
                     <Border Grid.Column="2" Width="290" Background="{StaticResource SurfaceBrush}"
                             BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1,0,0,0"
                             IsVisible="{Binding IsPanelOpen}">
                         <Grid Margin="10">
-                            <!-- Backgrounds -->
-                            <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding IsBackgroundsPanel}">
+                            <Grid RowDefinitions="Auto,*,Auto,Auto" IsVisible="{Binding IsBackgroundsPanel}">
                                 <TextBlock Grid.Row="0" Text="{loc:T Ui.Background}" Classes="panelTitle" />
                                 <ListBox Grid.Row="1" Classes="tiles"
                                          ItemsSource="{Binding Backgrounds.Items}"
@@ -199,6 +204,9 @@
                                                     <TextBlock Text="⊘" Foreground="#AAAAAA" FontSize="22"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                IsVisible="{Binding IsNone}" />
+                                                    <TextBlock Text="≋" Foreground="#DDDDDD" FontSize="26"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                               IsVisible="{Binding IsBlur}" />
                                                     <Border Background="#99000000" CornerRadius="3" Padding="4,1"
                                                             Margin="3" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                                                             IsVisible="{Binding IsVideo}">
@@ -212,16 +220,105 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
-                                <Button Grid.Row="2" Content="{loc:T Ui.AddBackground}" Classes="accent"
+                                <StackPanel Grid.Row="2" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsBlurSelected}">
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.BlurStrength}" Width="40" TextAlignment="Right"
+                                                   Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Backgrounds.BlurStrength}" Foreground="#DDDDDD" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,0,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding Backgrounds.BlurStrength, Mode=TwoWay}" />
+                                </StackPanel>
+                                <Button Grid.Row="3" Content="{loc:T Ui.AddBackground}" Classes="accent"
                                         Margin="4,8,4,0" Command="{Binding Backgrounds.AddCommand}" />
                             </Grid>
 
-                            <!-- Teleport styles -->
-                            <Grid RowDefinitions="Auto,Auto,*,Auto" IsVisible="{Binding IsTeleportPanel}">
+                            <Grid RowDefinitions="Auto,*" IsVisible="{Binding IsImagePanel}">
+                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Image}" Classes="panelTitle" />
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:T Image.Adjust}" Classes="sectionTitle" Margin="4,0,0,6" />
+                                        <CheckBox Classes="panel" Content="{loc:T Image.Auto}"
+                                                  IsChecked="{Binding AutoAdjust, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Brightness}" Width="40" TextAlignment="Right"
+                                                       Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.Brightness}" Foreground="#DDDDDD" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding Brightness, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Contrast}" Width="40" TextAlignment="Right"
+                                                       Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.Contrast}" Foreground="#DDDDDD" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding Contrast, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding WhiteBalance}" Width="40" TextAlignment="Right"
+                                                       Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.WhiteBalance}" Foreground="#DDDDDD" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding WhiteBalance, Mode=TwoWay}" />
+                                        <Button Content="{loc:T Image.Reset}" Classes="secondary"
+                                                Margin="4,8,4,0" HorizontalAlignment="Left"
+                                                Command="{Binding ResetAdjustmentsCommand}" />
+
+                                        <TextBlock Text="{loc:T Image.Framing}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Image.AutoFrame}"
+                                                  IsChecked="{Binding AutoFrame, Mode=TwoWay}" />
+                                        <TextBlock Text="{loc:T Image.AutoFrameHint}" Classes="panelText"
+                                                   Foreground="{StaticResource MutedTextBrush}" />
+                                        <StackPanel IsEnabled="{Binding IsManualFraming}">
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Zoom, StringFormat='{}{0}%'}" Width="40" TextAlignment="Right"
+                                                           Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.Zoom}" Foreground="#DDDDDD" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="100" Maximum="300" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding Zoom, Mode=TwoWay}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding PanX}" Width="40" TextAlignment="Right"
+                                                           Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.PanX}" Foreground="#DDDDDD" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding PanX, Mode=TwoWay}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding PanY}" Width="40" TextAlignment="Right"
+                                                           Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.PanY}" Foreground="#DDDDDD" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding PanY, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <Button Content="{loc:T Image.Reset}" Classes="secondary"
+                                                Margin="4,8,4,0" HorizontalAlignment="Left"
+                                                Command="{Binding ResetFramingCommand}" />
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" IsVisible="{Binding IsTeleportPanel}">
                                 <TextBlock Grid.Row="0" Text="{loc:T Ui.Teleport}" Classes="panelTitle" />
                                 <TextBlock Grid.Row="1" Text="{loc:T Ui.TeleportInfo}" Classes="panelText"
                                            Margin="4,0,4,8" />
-                                <ListBox Grid.Row="2" Classes="tiles"
+                                <StackPanel Grid.Row="2" Margin="0,0,0,8">
+                                    <CheckBox Classes="panel" Content="{loc:T Gesture.Enable}"
+                                              IsChecked="{Binding GestureTeleportEnabled, Mode=TwoWay}" />
+                                    <ComboBox Classes="dark" Margin="4,2,4,0"
+                                              ItemsSource="{Binding GestureOptions}"
+                                              SelectedIndex="{Binding GestureOptionIndex, Mode=TwoWay}"
+                                              IsVisible="{Binding GestureTeleportEnabled}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <ListBox Grid.Row="3" Classes="tiles"
                                          ItemsSource="{Binding TeleportStyles.Items}"
                                          SelectedItem="{Binding TeleportStyles.SelectedItem, Mode=TwoWay}"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -249,7 +346,7 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
-                                <StackPanel Grid.Row="3" IsVisible="{Binding TeleportStyles.HasColors}">
+                                <StackPanel Grid.Row="4" IsVisible="{Binding TeleportStyles.HasColors}">
                                     <TextBlock Text="{loc:T Ui.BeamColor}" Classes="sectionTitle" />
                                     <ListBox Classes="tiles"
                                              ItemsSource="{Binding TeleportStyles.Colors}"
@@ -270,7 +367,6 @@
                                 </StackPanel>
                             </Grid>
 
-                            <!-- Help -->
                             <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsHelpPanel}">
                                 <StackPanel>
                                     <TextBlock Text="{loc:T Ui.Help}" Classes="panelTitle" />
@@ -285,10 +381,11 @@
                                     <TextBlock Text="{loc:T Help.PhonePorts}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.Shortcuts}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.ShortcutTeleport}" Classes="panelText" />
+                                    <TextBlock Text="{Binding GlobalTeleportHelp}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.GestureTeleport}" Classes="panelText" />
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <!-- Settings -->
                             <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding IsSettingsPanel}">
                                 <TextBlock Grid.Row="0" Text="{loc:T Ui.Settings}" Classes="panelTitle" />
                                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -307,6 +404,12 @@
                                                   IsChecked="{Binding StartMinimized, Mode=TwoWay}" />
                                         <CheckBox Classes="panel" Content="{loc:T Settings.Remember}"
                                                   IsChecked="{Binding RememberSession, Mode=TwoWay}" />
+
+                                        <TextBlock Text="{loc:T Settings.Tray}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.MinimizeToTray}"
+                                                  IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+                                        <CheckBox Classes="panel" Content="{Binding GlobalTeleportHotkeyLabel}"
+                                                  IsChecked="{Binding GlobalTeleportHotkey, Mode=TwoWay}" />
 
                                         <TextBlock Text="{loc:T Settings.Output}" Classes="sectionTitle" />
                                         <TextBlock Text="{loc:T Settings.Matting}" Classes="panelText" />
@@ -364,8 +467,24 @@
                     </Border>
                 </Grid>
 
-                <!-- Status bar -->
-                <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                <Border Grid.Row="2" Background="#13301F" BorderBrush="#2E7D4F" BorderThickness="0,1,0,0"
+                        Padding="12,6" IsVisible="{Binding IsUpdatedBannerVisible}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="icon" Margin="4,0,0,0"
+                                ToolTip.Tip="{loc:T Update.Dismiss}" Command="{Binding DismissUpdatedCommand}">
+                            <PathIcon Data="{StaticResource IconClose}" Width="12" Height="12"
+                                      Foreground="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button DockPanel.Dock="Right" Content="{loc:T Update.WhatsNew}" Classes="secondary"
+                                Margin="8,0,0,0" Command="{Binding OpenReleaseNotesCommand}" />
+                        <PathIcon DockPanel.Dock="Left" Data="{StaticResource IconCheck}" Width="14" Height="14"
+                                  Foreground="#7EE0A5" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Text="{Binding UpdatedText}" Foreground="White" FontSize="12"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}"
                         BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,1,0,0" Padding="12,5">
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <Ellipse Grid.Column="0" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
@@ -380,7 +499,6 @@
             </Grid>
         </Border>
 
-        <!-- Resize grips for the borderless window -->
         <Border HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="4" Background="Transparent"
                 Tag="North" PointerPressed="OnResizeGripPressed" />
         <Border HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="4" Background="Transparent"

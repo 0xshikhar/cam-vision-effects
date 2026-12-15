@@ -1,8 +1,8 @@
 using OpenCvSharp;
 
-using Vision.Desktop.Video;
+using Vision.Desktop.Core.Video;
 
-namespace Vision.Desktop.Effects.Teleport;
+namespace Vision.Desktop.Core.Effects.Teleport;
 
 public readonly record struct PersonBounds(float CenterX, float Top, float Bottom, float Width)
 {

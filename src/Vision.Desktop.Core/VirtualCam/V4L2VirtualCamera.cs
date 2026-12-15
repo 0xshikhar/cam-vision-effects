@@ -1,12 +1,11 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-using Vision.Desktop.Video;
+using Vision.Desktop.Core.Video;
 
-namespace Vision.Desktop.VirtualCam;
+namespace Vision.Desktop.Core.VirtualCam;
 
-/// <summary>Zapisuje klatki BGR24 do urządzenia v4l2loopback (/dev/videoN) jako YUYV.</summary>
-public sealed partial class V4L2VirtualCamera : IDisposable
+public sealed partial class V4L2VirtualCamera : IVirtualCamera
 {
     private const uint CapVideoOutput = 0x00000002;
     private const uint CapReadWrite = 0x00020000;
@@ -42,6 +41,8 @@ public sealed partial class V4L2VirtualCamera : IDisposable
     }
 
     public string DevicePath { get; }
+
+    public bool IsInUse => false;
 
     public void Send(byte[] frame)
     {

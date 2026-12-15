@@ -2,12 +2,11 @@
 
 using OpenCvSharp;
 
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Sources;
+namespace Vision.Desktop.Core.Sources;
 
-/// <summary>Kamera V4L2 przez OpenCV. Emituje klatki BGR24 (OpenCV konwertuje YUYV/MJPG do BGR).</summary>
-public sealed class LinuxLocalCamera : IAsyncDisposable
+public sealed class LinuxLocalCamera : ICameraSource
 {
     private const int PreferredWidth = 1280;
     private const int PreferredHeight = 720;
@@ -16,6 +15,8 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
     private CancellationTokenSource? _cts;
     private Task? _loop;
     private byte[] _buffer = [];
+
+    public CameraPixelFormat PixelFormat => CameraPixelFormat.Bgr24;
 
     public event Action<byte[], int, int>? FrameArrived;
     public event Action<string>? Failed;
@@ -116,7 +117,6 @@ public sealed class LinuxLocalCamera : IAsyncDisposable
             }
             catch (TimeoutException)
             {
-                // Pętla zwolni kamerę sama, gdy Read() wróci; zwolnienie jej tutaj groziłoby awarią natywną.
                 return;
             }
         }

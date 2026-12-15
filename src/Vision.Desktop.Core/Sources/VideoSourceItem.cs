@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-using Vision.Desktop.Localization;
+using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Sources;
+namespace Vision.Desktop.Core.Sources;
 
 public sealed class VideoSourceItem : ObservableObject
 {

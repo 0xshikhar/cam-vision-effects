@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Vision.Desktop.Video;
+namespace Vision.Desktop.Core.Video;
 
 public static class OutputFormat
 {

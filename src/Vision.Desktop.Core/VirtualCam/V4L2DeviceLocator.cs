@@ -1,8 +1,8 @@
 using System.IO;
 
-using Vision.Desktop.Sources;
+using Vision.Desktop.Core.Sources;
 
-namespace Vision.Desktop.VirtualCam;
+namespace Vision.Desktop.Core.VirtualCam;
 
 public enum VirtualCameraError
 {
@@ -24,7 +24,6 @@ public sealed class VirtualCameraException : Exception
     public VirtualCameraError Error { get; }
 }
 
-/// <summary>Wybiera urządzenie v4l2loopback z card_label="Vision" (albo VISION_V4L2_DEVICE).</summary>
 public static class V4L2DeviceLocator
 {
     public const string CardLabel = "Vision";
