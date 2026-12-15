@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Hilfe</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Hintergrund</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Spezialeffekte</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Nach links drehen</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Nach rechts drehen</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Spiegeln</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Offene Handfläche (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Daumen hoch (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>Handgestenerkennung konnte nicht geladen werden: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – eine Handgeste etwa eine halbe Sekunde halten, um dich zu teleportieren (im Bereich Spezialeffekte aktivieren)</value></data>
 </root>

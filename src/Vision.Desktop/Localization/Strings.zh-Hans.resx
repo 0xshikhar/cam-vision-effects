@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>帮助</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>设置</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>背景</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>传送</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>特效</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>向左旋转</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>向右旋转</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>镜像</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>张开手掌 (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>竖起大拇指 (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>无法加载手势识别：{0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – 保持手势约半秒即可传送（在特效面板中开启）</value></data>
 </root>

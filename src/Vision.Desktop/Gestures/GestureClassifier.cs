@@ -4,9 +4,6 @@ namespace Vision.Desktop.Gestures;
 
 public readonly record struct LandmarkPoint(float X, float Y, float Z);
 
-/// <summary>
-/// Classifies 21-point MediaPipe hand landmarks into discrete trigger gestures.
-/// </summary>
 public static class GestureClassifier
 {
     public const int LandmarkCount = 21;

@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>Yardım</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>Arka plan</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>Işınlanma</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Özel efektler</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>Sola döndür</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>Sağa döndür</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>Aynala</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Açık avuç içi (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Başparmak yukarı (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>El hareketi algılama yüklenemedi: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – ışınlanmak için bir el hareketini yaklaşık yarım saniye tutun (Özel efektler panelinden açın)</value></data>
 </root>

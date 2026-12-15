@@ -1,0 +1,8 @@
+*.onnx binary
+*.dll binary
+*.png binary
+*.ico binary
+*.jpg binary
+*.mp4 binary
+*.apk binary
+*.keystore binary

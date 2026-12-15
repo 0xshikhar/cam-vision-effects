@@ -73,7 +73,7 @@
   <data name="Ui.Help" xml:space="preserve"><value>ヘルプ</value></data>
   <data name="Ui.Settings" xml:space="preserve"><value>設定</value></data>
   <data name="Ui.Background" xml:space="preserve"><value>背景</value></data>
-  <data name="Ui.Teleport" xml:space="preserve"><value>テレポート</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>特殊効果</value></data>
   <data name="Ui.RotateLeft" xml:space="preserve"><value>左に回転</value></data>
   <data name="Ui.RotateRight" xml:space="preserve"><value>右に回転</value></data>
   <data name="Ui.Mirror" xml:space="preserve"><value>左右反転</value></data>
@@ -138,4 +138,5 @@
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>開いた手のひら (🖐️)</value></data>
   <data name="Gesture.ThumbsUp" xml:space="preserve"><value>サムズアップ (👍)</value></data>
   <data name="Gesture.LoadFailed" xml:space="preserve"><value>ジェスチャー認識を読み込めませんでした: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – 手のジェスチャーを約0.5秒保持するとテレポートします（特殊効果 パネルで有効化）</value></data>
 </root>

@@ -1,4 +1,4 @@
-<Window x:Class="Vision.Desktop.Views.MainWindow"
+﻿<Window x:Class="Vision.Desktop.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -313,6 +313,7 @@
 
                             <TextBlock Text="{loc:T Help.Shortcuts}" Style="{StaticResource SectionTitle}" />
                             <TextBlock Style="{StaticResource PanelText}" Text="{loc:T Help.ShortcutTeleport}" />
+                            <TextBlock Style="{StaticResource PanelText}" Text="{loc:T Help.GestureTeleport}" />
                         </StackPanel>
                     </ScrollViewer>
 

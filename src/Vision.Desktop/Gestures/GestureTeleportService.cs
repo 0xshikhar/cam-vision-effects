@@ -8,10 +8,6 @@ using Vision.Desktop.Video;
 
 namespace Vision.Desktop.Gestures;
 
-/// <summary>
-/// Runs asynchronous, throttled hand-gesture detection on pre-composited camera frames
-/// and triggers teleportation when the configured gesture is held steady.
-/// </summary>
 public sealed class GestureTeleportService : IDisposable
 {
     private static readonly TimeSpan SampleInterval = TimeSpan.FromMilliseconds(120);
@@ -23,7 +19,7 @@ public sealed class GestureTeleportService : IDisposable
     private readonly byte[] _frameCopy = new byte[OutputFormat.BufferSize];
     private readonly long _startTimestamp = Stopwatch.GetTimestamp();
 
-    private HandGestureDetector? _detector;
+    private volatile HandGestureDetector? _detector;
     private long _lastSampleTicks;
     private int _busy;
     private volatile bool _disposed;
@@ -144,13 +140,7 @@ public sealed class GestureTeleportService : IDisposable
 
     public void Submit(byte[] bgrFrame, TeleportEffect teleport)
     {
-        if (_disposed || !IsEnabled || !CanTrigger)
-            return;
-
-        bool hasDetector;
-        lock (_detectorLock)
-            hasDetector = _detector is not null;
-        if (!hasDetector)
+        if (_disposed || !IsEnabled || !CanTrigger || _detector is null)
             return;
 
         long nowTicks = Stopwatch.GetTimestamp();
