@@ -1,0 +1,20 @@
+#!/bin/sh
+HERE="$(dirname "$(readlink -f "$0")")"
+SCRIPTS="$HERE/usr/lib/vision/scripts"
+
+run_as_root() {
+    tmp="$(mktemp)"
+    cp "$SCRIPTS/$1" "$tmp"
+    chmod +x "$tmp"
+    sudo sh "$tmp"
+    status=$?
+    rm -f "$tmp"
+    exit $status
+}
+
+case "$1" in
+    --setup-camera) run_as_root setup-v4l2loopback.sh ;;
+    --setup-firewall) run_as_root configure-firewall.sh ;;
+esac
+
+exec "$HERE/usr/lib/vision/Vision" "$@"
