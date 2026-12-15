@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "2.1.1"
+  #define AppVersion "3.0.0"
 #endif
 
 #define AppName "Vision"
@@ -21,7 +21,7 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\{#AppExe}
-SetupIconFile=..\src\Vision.Desktop\Assets\appicon.ico
+SetupIconFile=..\src\Vision.Desktop.Windows\Assets\appicon.ico
 LicenseFile=..\LICENSE
 OutputDir=..\artifacts
 OutputBaseFilename=Vision-Setup-{#AppVersion}

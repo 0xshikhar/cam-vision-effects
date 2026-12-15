@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Vision
+Comment=Phone or webcam as a smart virtual camera
+Exec=Vision
+Icon=vision
+Categories=AudioVideo;Video;
+Terminal=false
