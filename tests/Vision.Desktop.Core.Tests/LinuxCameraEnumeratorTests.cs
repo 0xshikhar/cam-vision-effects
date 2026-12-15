@@ -37,7 +37,7 @@ public class LinuxCameraEnumeratorTests : IDisposable
         Assert.Equal(new CameraInfo("/dev/video5", "Integrated Webcam"), cameras[1]);
     }
 
-    [Fact]
+    [LinuxFact]
     public void FindAll_SkipsNode_WhenIndexUnreadable()
     {
         AddNode("video0", "USB Camera", "0");

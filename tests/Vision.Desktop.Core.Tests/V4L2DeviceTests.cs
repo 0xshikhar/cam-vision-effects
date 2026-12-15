@@ -69,7 +69,7 @@ public class V4L2DeviceTests : IDisposable
         Assert.Equal(VirtualCameraError.MissingDevice, ex.Error);
     }
 
-    [Fact]
+    [LinuxFact]
     public void VirtualCamera_OnNonV4L2File_ReportsUnsupportedDevice()
     {
         var path = Path.Combine(_root, "not-a-device");
